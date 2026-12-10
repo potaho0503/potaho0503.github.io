@@ -1,0 +1,57 @@
+name: Publish laboratory website
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v6
+      - name: Import laboratory source
+        if: ${{ hashFiles('package.json') == '' }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          for part in {00..10}; do
+            curl --fail --retry 3 "https://gachon-smart-sensing-nde.song-s-lab-6414.chatgpt.site/pages-source-20261211/source-$part.bin" -o "/tmp/lab-source-$part"
+          done
+          cat /tmp/lab-source-{00..10} > /tmp/lab-source.tar.gz
+          echo 'b8691da575e0b49ba57999b39d04645f47f4924385fccc222731530a35f6626f  /tmp/lab-source.tar.gz' | sha256sum --check -
+          tar -xzf /tmp/lab-source.tar.gz -C .
+          if [ ! -f publication-updates.json ]; then printf '{"revision":1,"records":[]}\n' > publication-updates.json; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add app lib content public scripts package.json package-lock.json next.config.mjs postcss.config.js tailwind.config.js tsconfig.json .gitignore publication-updates.json
+          git commit -m 'Import laboratory website source'
+          git push origin HEAD:main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run export:pages
+      - name: Include publication updates
+        run: cp publication-updates.json _site/publication-updates.json
+      - uses: actions/configure-pages@v5
+        with:
+          enablement: true
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: _site
+      - id: deployment
+        uses: actions/deploy-pages@v4
