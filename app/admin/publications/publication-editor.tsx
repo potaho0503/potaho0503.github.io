@@ -28,8 +28,9 @@ export function PublicationEditor() {
       readPublicationUpdates({records});
       const content=JSON.stringify({revision:1,records},null,2)+"\n";
       setPrepared(content);
+      setNotice("GitHub 편집창에서 전체 선택 후 붙여넣고 Commit changes를 눌러 주세요. 자동 복사가 차단되면 아래 수정 내용을 직접 복사할 수 있습니다.");
       window.open("https://github.com/potaho0503/potaho0503.github.io/edit/main/publication-updates.json","_blank","noopener,noreferrer");
-      try {await navigator.clipboard.writeText(content);setNotice("수정 내용을 복사했습니다. GitHub 편집창의 전체 내용을 붙여넣기로 바꾼 뒤 Commit changes를 눌러 저장해 주세요.");}
+      try {await Promise.race([navigator.clipboard.writeText(content),new Promise<never>((_,reject)=>window.setTimeout(()=>reject(new Error("복사 권한 확인")),2000))]);setNotice("수정 내용을 복사했습니다. GitHub 편집창의 전체 내용을 붙여넣기로 바꾼 뒤 Commit changes를 눌러 저장해 주세요.");}
       catch {setNotice("아래 수정 내용을 전체 선택해 복사한 뒤 GitHub 편집창에 붙여넣고 Commit changes를 눌러 주세요.");}
     } catch(e){setError(e instanceof Error?e.message:"입력 내용을 확인해 주세요.");}
   }
@@ -60,4 +61,3 @@ export function PublicationEditor() {
     </form></details>
   </div>;
 }
-
