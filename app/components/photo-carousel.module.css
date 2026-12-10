@@ -1,0 +1,19 @@
+.viewer {position:relative;overflow:hidden;border-radius:var(--radius-card);background:#f3f4f6;aspect-ratio:var(--photo-ratio,4/3);max-height:65svh;touch-action:pan-y pinch-zoom;}
+.track,.track img {position:absolute;inset:0;width:100%;height:100%;}
+.track img {object-fit:contain;visibility:hidden;background:#f3f4f6;}
+.track img[aria-hidden=false] {visibility:visible;z-index:1;}
+.legend {display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:10px;font-size:14px;color:var(--muted);}
+.legend p {margin:0;line-height:1.5;}
+.paging {margin-left:auto;display:flex;align-items:center;gap:9px;flex:none;font-size:13px;font-variant-numeric:tabular-nums;}
+.paging button {width:38px;height:38px;display:grid;place-items:center;border:1px solid var(--line);border-radius:50%;color:var(--ink);}
+.photoSteps {display:flex;justify-content:center;flex-wrap:wrap;gap:2px;margin-top:4px;}
+.photoSteps button {display:grid;place-items:center;min-width:24px;min-height:28px;border:0;background:transparent;border-radius:12px;}
+.photoSteps span {width:6px;height:6px;background:var(--muted);opacity:.5;border-radius:6px;transition:width .25s ease,opacity .2s ease;}
+.photoSteps [aria-current] span {width:17px;background:var(--ink);opacity:1;}
+@media(prefers-reduced-motion:reduce){.photoSteps span{transition:none;}}
+.paging svg {width:17px;}
+.paging button:hover {background:var(--soft);}
+@media(max-width:760px){.viewer{max-height:60svh;}.legend{font-size:13px;}}
+@media(max-width:600px) {
+  .paging button {width:44px;height:44px;}
+}

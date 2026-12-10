@@ -1,0 +1,21 @@
+.directions {padding-bottom:56px;}
+.directions header,.caption {display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 20px;}
+.directions header {padding-bottom:13px;}
+.directions h2 {font-size:17pt;}
+.directions a {display:inline-flex;align-items:center;gap:5px;font-size:11pt;color:var(--accent);}
+.directions a:hover {text-decoration:underline;text-underline-offset:4px;}
+.map {display:block;width:100%;height:354px;border:1px solid var(--line);background:#f2f5f6;}
+.caption {padding:10px 0 20px;font-size:11pt;}
+.directions dl {border-top:2px solid var(--ink);}
+.directions dl>div {display:grid;grid-template-columns:140px 1fr;gap:16px;padding:16px 0;border-bottom:1px solid var(--line);}
+.directions dt {display:flex;align-items:center;gap:10px;font-weight:620;}
+.directions dt svg {color:var(--accent);}
+.source {margin-top:14px;}
+@media (max-width:620px){.directions dl>div{grid-template-columns:1fr;gap:4px;}.directions{padding-bottom:36px;}}
+
+.mapLinks {display:flex;align-items:center;flex-wrap:wrap;gap:10px 20px;}
+.directions header[id] {scroll-margin-top:110px;}
+.directions .parkingLink {display:flex;width:fit-content;margin-top:6px;}
+.directions dd {line-height:1.75;}
+
+.map {border-radius:var(--radius-card);corner-shape:squircle;}

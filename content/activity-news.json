@@ -1,0 +1,684 @@
+[
+  {
+    "id": "shanghai-cgs-2026",
+    "category": "conferences",
+    "date": "2026.10.23–25",
+    "title": [
+      "중국지구물리학회 도시·지하공간 연례학술대회 · 상하이",
+      "Chinese Geophysical Society Annual Meeting on Urban and Underground Space · Shanghai"
+    ],
+    "description": [
+      "송호민 교수가 중국 상하이에서 충격반향, 지표투과레이더, 위상배열 초음파 자료의 특징을 함께 분석하는 멀티모달 모델을 소개했습니다.",
+      "In Shanghai, Homin Song presented a multimodal model that combines features from impact-echo, ground-penetrating radar and phased-array ultrasonic data."
+    ],
+    "photos": [
+      [
+        "/images/activities/shanghai-cgs-2026.webp",
+        "세 가지 비파괴검사 자료를 결합하는 모델을 설명하는 송호민 교수",
+        "Homin Song explaining how the model combines three forms of nondestructive testing data"
+      ]
+    ]
+  },
+  {
+    "id": "orlando-bridge-deck",
+    "category": "conferences",
+    "date": "",
+    "title": [
+      "올랜도 국제학회 발표 · 교량 바닥판의 콘크리트 열화",
+      "International conference in Orlando · Concrete deterioration in bridge decks"
+    ],
+    "description": [
+      "송호민 교수가 미국 올랜도 로젠 플라자에서 교량 바닥판의 붕괴 사례와 손상 구간에서 채취한 콘크리트 코어를 소개했습니다.",
+      "At the Rosen Plaza in Orlando, Homin Song discussed bridge deck collapses and showed concrete cores taken near the damaged sections."
+    ],
+    "photos": [
+      [
+        "/images/activities/orlando-bridge-deck.webp",
+        "교량 바닥판 붕괴 사례와 코어 시료 사진을 소개하는 송호민 교수",
+        "Homin Song presenting bridge deck failures and photographs of concrete cores"
+      ]
+    ]
+  },
+  {
+    "id": "coastal-deck-2024",
+    "category": "fieldwork",
+    "date": "2024.12.24",
+    "title": [
+      "OO교 바닥판 측정면 준비",
+      "Bridge deck measurements"
+    ],
+    "photos": [
+      [
+        "/images/activities/coastal-deck-2024-1.webp",
+        "교면에서 측정면을 준비하는 모습",
+        "Preparing the measurement surface"
+      ],
+      [
+        "/images/activities/coastal-deck-2024-2.webp",
+        "바닥판의 측정 위치",
+        "Measurement marks on the deck"
+      ]
+    ]
+  },
+  {
+    "id": "ksnt-spring-2025",
+    "category": "conferences",
+    "date": "2025.05.28–30",
+    "title": [
+      "한국비파괴검사학회 춘계학술대회 · 우수논문상",
+      "KSNT Spring Conference and Best Paper Award"
+    ],
+    "photos": [
+      [
+        "/images/activities/ksnt-spring-2025-1.webp",
+        "우수논문상 기념 촬영",
+        "Best Paper Award"
+      ],
+      [
+        "/images/activities/ksnt-spring-2025-2.webp",
+        "콘크리트 초음파 이미징 연구 포스터",
+        "Poster on ultrasonic imaging of concrete"
+      ]
+    ]
+  },
+  {
+    "id": "gpr-instrument-training",
+    "category": "workshops",
+    "date": "",
+    "title": [
+      "3차원 지표투과레이더 장비 교육",
+      "3D ground-penetrating radar training"
+    ],
+    "photos": [
+      [
+        "/images/activities/gpr-instrument-training-1.webp",
+        "장비 보정 설정을 다룬 교육 화면",
+        "Instrument calibration session"
+      ]
+    ]
+  },
+  {
+    "id": "kci-spring-2026",
+    "category": "conferences",
+    "date": "2026.05.06–08",
+    "title": [
+      "한국콘크리트학회 봄 학술대회",
+      "Korea Concrete Institute Spring Conference"
+    ],
+    "photos": [
+      [
+        "/images/activities/kci-spring-2026-1.webp",
+        "창원컨벤션센터 학술대회장",
+        "Conference session in Changwon"
+      ],
+      [
+        "/images/activities/kci-spring-2026-lecture.webp",
+        "창원컨벤션센터에서 열린 구조공학 강연",
+        "Lecture on structural engineering at the Changwon Exhibition Convention Center"
+      ],
+      [
+        "/images/activities/kci-spring-2026-edge-ai.webp",
+        "엣지 AI 기반 충격반향 검사 시스템의 하드웨어 구성",
+        "Hardware for an edge AI impact-echo testing system"
+      ],
+      [
+        "/images/activities/kci-spring-2026-session-room.webp",
+        "한국콘크리트학회 봄 학술대회 발표장",
+        "A session room at the Korea Concrete Institute Spring Conference"
+      ]
+    ]
+  },
+  {
+    "id": "built-world-gpr",
+    "category": "events",
+    "date": "2026.05",
+    "title": [
+      "Built World Tech × GPR 세미나",
+      "Built World Tech × GPR Seminar"
+    ],
+    "photos": [
+      [
+        "/images/activities/built-world-gpr-1.webp",
+        "레이더 자료 해석 발표",
+        "Presentation on radar data analysis"
+      ],
+      [
+        "/images/activities/built-world-gpr-2.webp",
+        "세미나 발표 자료",
+        "Seminar presentation"
+      ]
+    ]
+  },
+  {
+    "id": "ksmi-spring-2026",
+    "category": "conferences",
+    "date": "2026.04.08–10",
+    "title": [
+      "한국구조물진단유지관리공학회 봄 학술대회",
+      "KSMI Spring Conference"
+    ],
+    "photos": [
+      [
+        "/images/activities/ksmi-spring-2026-1.webp",
+        "부산 파라다이스호텔에서 열린 봄 학술발표회 구두 발표",
+        "Oral presentation at the spring conference at Paradise Hotel Busan"
+      ]
+    ]
+  },
+  {
+    "id": "ksmi-fall-2026",
+    "category": "conferences",
+    "date": "2026.10.01",
+    "title": [
+      "한국구조물진단유지관리공학회 가을 학술대회",
+      "KSMI Fall Conference"
+    ],
+    "photos": [
+      [
+        "/images/activities/ksmi-fall-2026-1.webp",
+        "콘크리트 바닥판 내부 손상 영상화 발표",
+        "Presentation on imaging internal damage in bridge decks"
+      ],
+      [
+        "/images/activities/ksmi-fall-2026-2.webp",
+        "시설물 이상상태 감지 연구 발표",
+        "Presentation on detecting structural anomalies"
+      ],
+      [
+        "/images/activities/ksmi-fall-2026-3.webp",
+        "GPR 기반 포트홀 위험구간 분석 발표",
+        "Presentation on identifying pothole risk using GPR"
+      ]
+    ]
+  },
+  {
+    "id": "yesan-demonstration",
+    "category": "events",
+    "date": "2026.11.03",
+    "title": [
+      "교량 바닥판 멀티모달 비파괴검사 현장 실증",
+      "Field demonstration of multimodal bridge deck testing"
+    ],
+    "photos": [
+      [
+        "/images/activities/yesan-demonstration-1.webp",
+        "현장 실증 참가자",
+        "Field demonstration participants"
+      ],
+      [
+        "/images/activities/yesan-demonstration-2.webp",
+        "시험 바닥판의 현장 계측",
+        "Measurements on the test slab"
+      ],
+      [
+        "/images/activities/yesan-demonstration-3.webp",
+        "초음파 장비 시연",
+        "Ultrasonic instrument demonstration"
+      ],
+      [
+        "/images/activities/yesan-demonstration-4.webp",
+        "바닥판 측정 위치 확인",
+        "Locating a measurement point"
+      ]
+    ],
+    "description": [
+      "충남 예산군 도로안전시설 성능시험장에서 시험 바닥판을 대상으로 초음파와 지표투과레이더 등 여러 비파괴검사 장비의 계측 절차를 시연했습니다.",
+      "At the road safety test facility in Yesan, the team demonstrated ultrasonic and ground-penetrating radar measurements on a test deck."
+    ]
+  },
+  {
+    "id": "openrmf-2026",
+    "category": "workshops",
+    "date": "2026.01.21",
+    "title": [
+      "ROSCon Korea OpenRMF 실습 워크숍",
+      "ROSCon Korea OpenRMF Workshop"
+    ],
+    "photos": [
+      [
+        "/images/activities/openrmf-2026-1.webp",
+        "OpenRMF 워크숍 실습 자료",
+        "Workshop materials"
+      ],
+      [
+        "/images/activities/openrmf-2026-2.webp",
+        "워크숍 프로그램",
+        "Workshop programme"
+      ]
+    ]
+  },
+  {
+    "id": "coseik-spring-2026",
+    "category": "conferences",
+    "date": "2026.04.16",
+    "title": [
+      "한국전산구조공학회 정기학술대회",
+      "Computational Structural Engineering Institute of Korea Conference"
+    ],
+    "photos": [
+      [
+        "/images/activities/coseik-spring-2026-poster.webp",
+        "2026년도 정기학술대회 및 정기총회 안내 포스터",
+        "Poster for the 2026 annual conference and general meeting"
+      ],
+      [
+        "/images/activities/coseik-spring-2026-1.webp",
+        "학술대회 현장",
+        "At the conference"
+      ]
+    ]
+  },
+  {
+    "id": "ksmi-spring-2025",
+    "category": "conferences",
+    "date": "2025.04.09–11",
+    "title": [
+      "한국구조물진단유지관리공학회 봄 학술발표회",
+      "KSMI Spring Conference"
+    ],
+    "photos": [
+      [
+        "/images/activities/ksmi-spring-2025-1.webp",
+        "그랜드 하얏트 제주에서 열린 봄 학술발표회 · 충격반향 기법을 이용한 PSC 교량 내부텐던 공극 탐지 연구 발표",
+        "Presentation at Grand Hyatt Jeju on using impact-echo to detect voids in the internal tendons of prestressed concrete bridges"
+      ],
+      [
+        "/images/activities/ultrasound-deck-talk-1.webp",
+        "2025년 4월 11일 · 김현수 연구원, 「위상배열 초음파 이미징 기법을 활용한 콘크리트 포장 바닥판 내부 열화 상태 평가」",
+        "11 April 2025 · Hyeonsu Kim presenting on phased-array ultrasonic imaging for assessing internal deterioration in concrete pavement slabs"
+      ],
+      [
+        "/images/activities/ultrasound-deck-talk-2.webp",
+        "김현수 연구원의 바닥판 초음파 이미징 발표 · 결과 토의",
+        "Discussion of the results from Hyeonsu Kim’s presentation on slab imaging"
+      ]
+    ],
+    "description": [
+      "제주에서 열린 봄 학술발표회에서 교량 내부텐던의 공극 탐지와 콘크리트 포장 바닥판의 내부 열화 평가 연구를 발표했습니다.",
+      "The lab presented studies on detecting voids in bridge tendons and assessing internal deterioration in concrete pavement slabs at the spring conference in Jeju."
+    ]
+  },
+  {
+    "id": "bundang-concrete-survey",
+    "category": "fieldwork",
+    "date": "",
+    "title": [
+      "경기 성남시 콘크리트 부재",
+      "Concrete inspection in Seongnam, Gyeonggi"
+    ],
+    "photos": [
+      [
+        "/images/activities/bundang-concrete-survey-1.webp",
+        "콘크리트 부재 현장 조사",
+        "On-site concrete inspection"
+      ],
+      [
+        "/images/activities/bundang-concrete-survey-2.webp",
+        "부재 단면 조사",
+        "Examining a concrete section"
+      ]
+    ]
+  },
+  {
+    "id": "gachon-graduation",
+    "category": "events",
+    "date": "2025",
+    "title": [
+      "2025년 가천대학교 학위수여식",
+      "2025 Gachon University Graduation"
+    ],
+    "photos": [
+      [
+        "/images/activities/gachon-graduation-1.webp",
+        "졸업생과 연구실 구성원",
+        "Graduates and lab members"
+      ],
+      [
+        "/images/activities/gachon-graduation-2.webp",
+        "학위수여식 기념 촬영",
+        "Graduation group photograph"
+      ]
+    ],
+    "description": [
+      "한기표 연구원이 석사학위를, 김영진·김현수 연구원이 학사학위를 받았습니다.",
+      "Gipyo Han received his master’s degree, and Yeongjin Kim and Hyeonsu Kim received their bachelor’s degrees."
+    ]
+  },
+  {
+    "id": "lab-dinners",
+    "category": "events",
+    "date": "",
+    "title": [
+      "연구실 회식",
+      "Lab dinners"
+    ],
+    "photos": [
+      [
+        "/images/activities/lab-dinners-1.webp",
+        "연구실 구성원과 함께한 저녁 식사",
+        "Lab members at dinner"
+      ],
+      [
+        "/images/activities/lab-dinners-2.webp",
+        "연구실 저녁 모임",
+        "Lab gathering"
+      ]
+    ]
+  },
+  {
+    "id": "chungang-materials-workshop",
+    "category": "workshops",
+    "date": "",
+    "title": [
+      "제6회 스마트 구조재료 워크숍 · 중앙대학교",
+      "6th Smart Structural Materials Workshop · Chung-Ang University"
+    ],
+    "photos": [
+      [
+        "/images/activities/chungang-materials-workshop-1.webp",
+        "워크숍 포스터",
+        "Workshop poster"
+      ]
+    ]
+  },
+  {
+    "id": "ksmi-fall-2024",
+    "category": "conferences",
+    "date": "2024.09.30",
+    "title": [
+      "한국구조물진단유지관리공학회 가을 학술대회 · 대상 수상",
+      "KSMI Fall Conference and Grand Prize"
+    ],
+    "photos": [
+      [
+        "/images/activities/ksmi-fall-2024-1.webp",
+        "학술대회 시상식",
+        "Conference award ceremony"
+      ],
+      [
+        "/images/activities/ksmi-fall-2024-2.webp",
+        "수상 기념 촬영",
+        "Award presentation"
+      ]
+    ]
+  },
+  {
+    "id": "bridge-maintenance-2024",
+    "category": "workshops",
+    "date": "2024.10.31",
+    "title": [
+      "도로교 유지관리 기술교류회",
+      "Road Bridge Maintenance Technical Exchange"
+    ],
+    "photos": [
+      [
+        "/images/activities/bridge-maintenance-2024-1.webp",
+        "교량 유지관리 연구 발표",
+        "Bridge maintenance presentation"
+      ]
+    ]
+  },
+  {
+    "id": "kroc-2026",
+    "category": "conferences",
+    "date": "2026.02.04",
+    "title": [
+      "한국로봇종합학술대회",
+      "Korea Robotics Society Annual Conference"
+    ],
+    "photos": [
+      [
+        "/images/activities/kroc-2026-1.webp",
+        "학술대회 발표",
+        "Conference session"
+      ],
+      [
+        "/images/activities/kroc-2026-2.webp",
+        "학술대회장",
+        "Conference venue"
+      ]
+    ]
+  },
+  {
+    "id": "gachon-lab-fair-2025",
+    "category": "events",
+    "date": "2025",
+    "title": [
+      "가천대학교 랩페어",
+      "Gachon University Lab Fair"
+    ],
+    "photos": [
+      [
+        "/images/activities/gachon-lab-fair-2025-1.webp",
+        "연구실 포스터를 소개하는 모습",
+        "Introducing the lab poster"
+      ],
+      [
+        "/images/activities/gachon-lab-fair-2025-2.webp",
+        "방문객과의 포스터 토의",
+        "Poster discussion"
+      ],
+      [
+        "/images/activities/gachon-lab-fair-2025-3.webp",
+        "연구실 전시 포스터",
+        "Lab Fair poster"
+      ]
+    ]
+  },
+  {
+    "id": "ndt-competition-2023",
+    "category": "events",
+    "date": "2023.10.27",
+    "title": [
+      "비파괴검사 경진대회",
+      "Nondestructive Testing Competition"
+    ],
+    "photos": [
+      [
+        "/images/activities/ndt-competition-2023-1.webp",
+        "서울과학기술대학교에서 열린 대회",
+        "Competition at Seoul National University of Science and Technology"
+      ]
+    ]
+  },
+  {
+    "id": "ksmi-fall-2025",
+    "category": "conferences",
+    "date": "2025.09.24",
+    "title": [
+      "한국구조물진단유지관리공학회 가을 학술대회",
+      "KSMI Fall Conference"
+    ],
+    "photos": [
+      [
+        "/images/activities/ksmi-fall-2025-1.webp",
+        "학술대회 교류 행사",
+        "Conference social programme"
+      ],
+      [
+        "/images/activities/ksmi-fall-2025-2.webp",
+        "행사 경품 추첨",
+        "Conference prize draw"
+      ]
+    ],
+    "description": [
+      "강준구·김영진·김현수·송호민의 구두 발표 「GPR 및 머신러닝을 활용한 아스팔트 포장 바닥판 열화 상태 분류 기법 개발」은 2026년 4월 9일 우수논문발표상을 받았습니다.",
+      "The oral paper on classifying asphalt-covered deck deterioration using GPR and machine learning received the Outstanding Paper Presentation Award on April 9, 2026."
+    ]
+  },
+  {
+    "id": "seoul-night-survey",
+    "category": "fieldwork",
+    "date": "",
+    "title": [
+      "서울 OO교 야간 점검",
+      "Night-time bridge survey in Seoul"
+    ],
+    "photos": [
+      [
+        "/images/activities/seoul-night-survey-1.webp",
+        "야간 조사에 참여한 현장팀",
+        "Night survey team"
+      ]
+    ]
+  },
+  {
+    "id": "daytime-deck-inspection",
+    "category": "fieldwork",
+    "date": "",
+    "title": [
+      "OO교 교면 계측",
+      "Daytime bridge inspection"
+    ],
+    "photos": [
+      [
+        "/images/activities/daytime-deck-field-briefing.webp",
+        "교면 계측을 준비하며 기록지와 장비를 확인하는 연구진",
+        "Researchers checking field notes and equipment before the deck survey"
+      ]
+    ]
+  },
+  {
+    "id": "dankook-workshop-2025",
+    "category": "workshops",
+    "date": "2025.08.22",
+    "title": [
+      "제7회 스마트 구조재료 워크숍 · 단국대학교",
+      "7th Smart Structural Materials Workshop · Dankook University"
+    ],
+    "photos": [
+      [
+        "/images/activities/dankook-workshop-2025-1.webp",
+        "워크숍 발표 세션",
+        "Workshop session"
+      ],
+      [
+        "/images/activities/dankook-workshop-2025-2.webp",
+        "참가자 체육 활동",
+        "Workshop group activity"
+      ],
+      [
+        "/images/activities/dankook-team-game.webp",
+        "단국대학교 워크숍에서 팀 게임을 하는 참가자들",
+        "Students playing a team game at the Dankook University workshop"
+      ]
+    ]
+  },
+  {
+    "id": "drone-and-core-survey",
+    "category": "fieldwork",
+    "date": "",
+    "title": [
+      "OO교 드론 조사와 코어 채취",
+      "Bridge drone survey and core sampling"
+    ],
+    "photos": [
+      [
+        "/images/activities/drone-and-core-survey-1.webp",
+        "드론과 조사 장비",
+        "Drone and survey equipment"
+      ],
+      [
+        "/images/activities/drone-and-core-survey-2.webp",
+        "교면 현장조사",
+        "Fieldwork on the deck"
+      ]
+    ]
+  },
+  {
+    "id": "expressway-gpr-survey",
+    "category": "fieldwork",
+    "date": "",
+    "title": [
+      "고속도로 지표투과레이더 현장탐사",
+      "Expressway ground-penetrating radar survey"
+    ],
+    "photos": [
+      [
+        "/images/activities/expressway-gpr-survey-1.webp",
+        "노면 측정 장면",
+        "Measurements on the pavement"
+      ],
+      [
+        "/images/activities/expressway-gpr-survey-2.webp",
+        "현장 탐사 장비",
+        "Field survey equipment"
+      ]
+    ]
+  },
+  {
+    "id": "unist-workshop-2026",
+    "category": "workshops",
+    "date": "2026.02.27–28",
+    "title": [
+      "제8회 스마트 구조재료 워크숍 · UNIST",
+      "8th Smart Structural Materials Workshop · UNIST"
+    ],
+    "photos": [
+      [
+        "/images/activities/unist-workshop-2026-1.webp",
+        "워크숍 장소와 행사 안내",
+        "Workshop venue and programme"
+      ],
+      [
+        "/images/activities/unist-workshop-2026-2.webp",
+        "세부 일정",
+        "Session schedule"
+      ]
+    ]
+  },
+  {
+    "id": "gachon-workshop-2024",
+    "category": "workshops",
+    "date": "2024.08.19–20",
+    "title": [
+      "제5회 스마트 구조재료 워크숍 · 가천대학교",
+      "5th Smart Structural Materials Workshop · Gachon University"
+    ],
+    "description": [
+      "송호민 교수가 가천대학교 글로벌캠퍼스 글로벌센터 101호에서 워크숍을 주관했습니다. 첫날에는 각 대학의 연구 발표가, 둘째 날에는 참가자 교류 활동이 열렸습니다.",
+      "Professor Homin Song hosted the workshop in Room 101 of the Global Center at Gachon University’s Global Campus. Research presentations on the first day were followed by activities for participants on the second day."
+    ],
+    "attachment": {
+      "url": "/documents/workshops/gachon-2024-program.pdf",
+      "label": [
+        "프로그램북 보기 (PDF)",
+        "View program book (PDF)"
+      ]
+    },
+    "photos": [
+      [
+        "/images/activities/gachon-workshop-2024-cover.webp",
+        "제5회 스마트 구조재료 워크숍 프로그램북 표지",
+        "Cover of the 5th Smart Structural Materials Workshop program book"
+      ]
+    ],
+    "program": {
+      "date": "2024-08-19",
+      "talks": [
+        {
+          "time": "15:15–15:30",
+          "speaker": [
+            "강준구",
+            "Jungu Kang"
+          ],
+          "title": [
+            "GPR 기술을 활용한 노후 교량 바닥판 비파괴검사 기술 개발",
+            "Developing ground-penetrating radar methods for nondestructive inspection of aging bridge decks"
+          ]
+        },
+        {
+          "time": "16:00–16:15",
+          "speaker": [
+            "한기표",
+            "Gipyo Han"
+          ],
+          "title": [
+            "콘크리트 구조물 내부 이미징을 위한 위상배열 초음파 이미징 및 압축센싱 기법 개발",
+            "Developing phased-array ultrasound imaging and compressed sensing methods for imaging the interior of concrete structures"
+          ]
+        }
+      ]
+    }
+  }
+]

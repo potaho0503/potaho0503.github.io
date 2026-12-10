@@ -1,0 +1,22 @@
+.framework {container-type:inline-size;margin:20px 0 22px;padding:clamp(18px,3.4vw,46px);border:1px solid var(--line);border-radius:var(--radius-card);background:#fff;text-align:center;word-break:keep-all;overflow-wrap:break-word;}
+.framework h3 {display:flex;align-items:center;justify-content:center;gap:14px;margin:30px 0 14px;font-size:.98rem;font-weight:630;color:var(--muted);}
+.framework h3:first-child {margin-top:0;}
+.framework h3::before,.framework h3::after {content:"";height:1px;background:var(--line);flex:1;}
+.purpose {max-width:38em;margin:0 auto;color:var(--muted);line-height:1.7;}
+.vision {margin:0 auto;color:var(--ink);font-weight:740;font-size:clamp(1.65rem,3vw,2.5rem);letter-spacing:-.045em;line-height:1.32;text-wrap:balance;}
+.principles,.goals {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,2vw,22px);}
+.principles {margin:0;padding:0;list-style:none;}
+.principles li {display:grid;grid-template-rows:38px auto;gap:8px;justify-items:center;}
+.principles li>span {display:grid;place-items:center;width:38px;height:38px;color:#385961;}
+.principles strong,.goals h4 {font-size:1.08rem;line-height:1.45;font-weight:660;color:var(--ink);}
+.principles p,.goals ul {margin:5px 0 0;font-size:1rem;line-height:1.65;color:var(--muted);}
+.goals section {display:flex;flex-direction:column;align-items:flex-start;min-width:0;padding:16px;border:1px solid var(--line);border-top:3px solid #456369;border-radius:var(--radius-control);text-align:left;}
+.goals ul {padding-left:1.2em;list-style:disc;margin-bottom:auto;}
+.goals li+li {margin-top:4px;}
+.goals a {display:inline-flex;align-items:center;min-height:44px;margin-top:6px;color:#2d525c;font-weight:600;text-decoration:underline;text-underline-offset:3px;}
+@container(max-width:590px){
+ .principles,.goals {grid-template-columns:1fr;gap:12px;}
+ .principles li {grid-template-columns:34px minmax(0,1fr);grid-template-rows:auto;align-items:start;gap:10px;text-align:left;}
+ .principles p {margin-top:2px;}
+ .goals section {padding:12px 15px;}
+}

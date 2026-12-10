@@ -1,0 +1,682 @@
+{
+  "revision": 21,
+  "overview": {
+    "headline": "구조물 유지관리 자동화",
+    "summary": "드론과 로봇으로 교량을 계측하고, 멀티모달 AI로 비파괴검사 데이터를 함께 해석합니다.",
+    "mission": "교량 바닥판과 콘크리트 구조물의 내부 손상을 조사합니다. 초음파, 레이더, 충격반향 검사에서 얻은 서로 다른 신호를 함께 분석해 손상의 위치와 깊이를 추정합니다.",
+    "approach": "드론 조사로 정밀검사 지점을 선정하고, 이동 로봇으로 센서 측정값과 위치를 함께 기록하는 절차를 연구합니다. 여러 검사 결과를 결합하는 멀티모달 인공지능(AI)을 구조물 상태평가에 적용합니다."
+  },
+  "history": [
+    {
+      "year": "2023",
+      "title": "교량 바닥판 보수·보강과 콘크리트 비파괴검사",
+      "description": "교량 노후 바닥판의 보수·보강 연구와 비파괴 강도 추정, 압축센싱을 활용한 검사 연구."
+    },
+    {
+      "year": "2024",
+      "title": "다중유형 비파괴검사를 이용한 교량 바닥판 내부 상태평가",
+      "description": "여러 비파괴검사 기법을 이용한 노후 교량 바닥판 내부 열화상태 평가 연구."
+    },
+    {
+      "year": "2025",
+      "title": "원전 격납건물 콘크리트 비파괴검사",
+      "description": "원전 격납건물 콘크리트의 결함 탐지를 위한 비파괴 진단 기법 연구."
+    },
+    {
+      "year": "2026",
+      "title": "지표투과레이더(GPR) 탑재 이동 로봇 시스템",
+      "description": "도로포장 하부 상태점검을 위한 GPR 탑재 이동 로봇의 주행·센서 연동 연구를 학술대회에서 발표."
+    }
+  ],
+  "plans": [
+    {
+      "title": "교량 바닥판 손상도 평가 알고리즘 및 자율이동 로봇 운용기술 개발",
+      "description": "바닥판의 손상도를 평가할 수 있도록 비파괴검사 측정값에 로봇의 위치를 연결하고, 지정된 경로를 따라 측정하는 절차를 개발할 계획입니다."
+    },
+    {
+      "title": "교량 바닥판 손상 분석과 공간 가시화",
+      "description": "국토안전관리원과의 공동연구에서는 여러 센서의 측정값을 결합해 바닥판 열화를 평가하고, 그 결과를 측정 위치에 표시하는 방법을 개발할 계획입니다."
+    },
+    {
+      "title": "반복 계측",
+      "description": "로봇의 이동 경로와 측정 위치를 기록하고, 동일 지점에서 반복 취득한 검사 결과를 비교합니다."
+    }
+  ],
+  "slides": [
+    {
+      "id": "survey-0721-bridge-deck",
+      "image": "/images/research/survey-0721-deck-aerial.webp",
+      "caption": "구조물 유지관리 자동화",
+      "description": "드론과 로봇으로 교량을 계측하고, 멀티모달 AI로 비파괴검사 데이터를 함께 해석합니다.",
+      "alt": "교량 바닥판에 표시한 측정 격자와 지점 번호를 위에서 본 모습",
+      "position": "center",
+      "layout": "image"
+    },
+    {
+      "id": "survey-2025-a-deck-model",
+      "image": "/images/research/bridge-surface.webp",
+      "caption": "드론을 이용한 교량 3D 모델링",
+      "description": "교량 3D 모델에 비파괴검사 영상을 겹쳐 결함 위치를 표시하고, 위치별 검사 결과를 데이터베이스로 관리하는 방법을 연구합니다.",
+      "alt": "드론 항공사진으로 재구성한 교량과 주변 지형",
+      "position": "center",
+      "layout": "image"
+    },
+    {
+      "id": "chameleon-field",
+      "image": "/images/research/chameleon-field.webp",
+      "caption": "비파괴검사(NDT) 장비를 탑재한 로봇의 계측 자동화",
+      "description": "카멜레온이 ‘ㄹ’자 경로를 따라 주행합니다. 센서 측정값과 로봇의 위치를 함께 기록하는 방법을 연구합니다.",
+      "alt": "센서를 탑재한 카멜레온 이동 로봇",
+      "position": "center",
+      "layout": "image"
+    },
+    {
+      "id": "survey-0721-ndt-grid",
+      "image": "/images/research/deck-survey-crew.webp",
+      "caption": "교량 바닥판 현장 계측",
+      "description": "연구진이 바닥판의 측정 지점마다 장비를 옮겨 비파괴검사 데이터를 수집합니다.",
+      "alt": "교량 바닥판에서 비파괴검사를 수행하는 현장 연구진",
+      "position": "center",
+      "layout": "image"
+    },
+    {
+      "id": "survey-panorama-survey-panorama",
+      "image": "/images/research/survey-panorama-survey-panorama.webp",
+      "caption": "실교량 데이터 구축 및 분석",
+      "description": "교량 바닥판에서 얻은 비파괴검사 데이터를 측정 위치별로 정리하고, 서로 다른 검사 결과를 비교해 바닥판 내부 상태를 분석합니다.",
+      "alt": "드론에서 본 OO교와 교면 조사 구간",
+      "position": "center",
+      "layout": "image"
+    }
+  ],
+  "areas": [
+    {
+      "id": "ndt",
+      "title": "구조물 비파괴검사(NDT)",
+      "english": "Structural Nondestructive Testing (NDT)",
+      "description": "초음파 이미징, 지표투과레이더(GPR), 충격반향 기법으로 교량 바닥판과 원전 격납건물 등 콘크리트 구조물의 내부 결함과 손상을 탐지합니다. 시험체의 결함 위치와 검사 결과를 비교해 각 기법의 적용 범위를 검토합니다.",
+      "image": "/images/research/ndt-field-instruments.webp",
+      "topics": [
+        "초음파 이미징",
+        "지표투과레이더(GPR) 탐사",
+        "충격반향(Impact-Echo) 검사"
+      ]
+    },
+    {
+      "id": "robotics",
+      "title": "로봇 기반 계측 자동화",
+      "english": "Automated Measurements with Mobile Robots",
+      "description": "이동 로봇에 비파괴검사(NDT) 장비를 탑재해 계측과 데이터 수집을 자동화하는 기술을 개발합니다. 일정한 경로와 조건에서 반복 계측해 데이터의 일관성을 높이고, 작업자가 위험 구간에 머무는 시간을 줄이는 것이 목표입니다. 교량 바닥판에서는 로봇이 지정된 결함 의심부까지 자율주행한 뒤 해당 구역을 정밀 계측하는 방법을 연구합니다.",
+      "image": "/images/research/chameleon-field.webp",
+      "topics": [
+        "비파괴검사 장비 탑재",
+        "결함 의심 구역까지 자율주행",
+        "목표 지점 정밀 계측"
+      ]
+    },
+    {
+      "id": "drones",
+      "title": "드론 기반 교량 조사",
+      "english": "Drone-Based Bridge Surveys",
+      "description": "드론 항공사진으로 교량 3D 모델을 만들고 라이다(LiDAR)로 교량 형상을 스캔합니다. 드론에 탑재한 열화상 카메라로 교량 표면을 빠르게 훑고, 온도 차이를 바탕으로 정밀검사할 결함 의심부를 선별합니다.",
+      "image": "/images/activities/bridge-aerial-overview.webp",
+      "topics": [
+        "항공사진 기반 교량 3D 모델링",
+        "라이다 형상 계측",
+        "열화상 기반 결함 의심부 선별"
+      ]
+    },
+    {
+      "id": "multimodal-ai",
+      "title": "AI 구조물 진단",
+      "english": "AI for Structural Diagnostics",
+      "description": "실제 토목 구조물에서 수집한 대규모 비파괴검사(NDT) 데이터로 딥러닝 모델을 학습시킵니다. 손상 판별을 자동화하고, 구조물 내부의 의심 부위를 위치와 깊이에 따라 3차원으로 보여주는 방법을 연구합니다. 여러 검사 데이터를 결합한 콘크리트 열화 깊이 분류와 균열 진단의 근거를 설명하는 분석도 수행합니다.",
+      "image": "/images/research/ai-inspection.webp",
+      "topics": [
+        "비파괴검사 데이터 융합",
+        "콘크리트 내부 열화 깊이 분류",
+        "설명 가능한 균열 진단"
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "id": "sc-2026",
+      "category": "advisory",
+      "status": "ongoing",
+      "title": "[산업자문] SMR 원전 SC구조 목업시험체의 비파괴검사 기법별 내부 결함 검출가능성 검토",
+      "summary": "",
+      "year": "2026.10.26 – 2026.12.25",
+      "organization": "(주)제이스코리아",
+      "role": "",
+      "image": "",
+      "url": "",
+      "sector": "nuclear"
+    },
+    {
+      "id": "containment-2026",
+      "category": "contract",
+      "status": "completed",
+      "title": "격납건물 콘크리트 결함탐지를 위한 비파괴 진단 기법 검증 및 절차서 개발 용역",
+      "summary": "격납건물 콘크리트 환경을 모사한 시험체에서 상용 초음파 이미징 장비의 적용성을 비교했습니다. 공극 반사의 가시성과 인접 반사체 분리 성능을 구분해 검토하고, 계측 조건에 따른 검사 절차를 정리했습니다.",
+      "year": "2026.06.08 – 2026.10.31",
+      "organization": "한국건설기술연구원",
+      "role": "비파괴 진단 기법 검증 및 절차서 개발",
+      "image": "",
+      "url": "",
+      "sector": "nuclear"
+    },
+    {
+      "id": "rc-ct-robot",
+      "title": "현장 철근콘크리트 구조물의 고해상도 내부 이미징을 위한 다중물리 CT 스캐닝 로봇 시스템 개발",
+      "year": "2026.04.01 – 2027.03.31",
+      "organization": "한국연구재단",
+      "sector": "structures",
+      "category": "research",
+      "status": "ongoing",
+      "role": "",
+      "summary": "",
+      "image": "",
+      "url": ""
+    },
+    {
+      "id": "aging-survey-2025",
+      "category": "contract",
+      "status": "completed",
+      "title": "노후 시설물 진단 및 유지관리 현황 조사 용역",
+      "summary": "국내 주요 시설물의 노후화 실태와 유지관리 체계를 조사했습니다.",
+      "year": "2025.11.03 – 2025.12.15",
+      "organization": "한국표준과학연구원",
+      "role": "연구책임자 송호민",
+      "image": "",
+      "url": "",
+      "sector": "structures"
+    },
+    {
+      "id": "deck-model-2025",
+      "category": "contract",
+      "status": "completed",
+      "title": "비파괴검사를 활용한 교량 바닥판 손상모사 시험체 조사 및 분석",
+      "summary": "교량 바닥판의 손상을 모사한 시험체에서 비파괴검사 기법별 결함 탐지 성능을 조사했습니다.",
+      "year": "2025.08.21 – 2025.11.30",
+      "organization": "한국건설기술연구원",
+      "role": "연구책임자 송호민",
+      "image": "",
+      "url": "",
+      "sector": "bridges"
+    },
+    {
+      "id": "containment-2025",
+      "category": "contract",
+      "status": "completed",
+      "title": "격납건물 콘크리트 결함탐지를 위한 비파괴 진단 기법 개발 용역",
+      "summary": "충격-응답 기법으로 격납건물 라이너 플레이트 배면의 결함을 조사하는 절차를 개발했습니다. 표면에 충격을 가한 뒤 진동 응답을 측정합니다.",
+      "year": "2025.06.25 – 2025.11.24",
+      "organization": "한국건설기술연구원",
+      "role": "연구책임자 송호민",
+      "image": "",
+      "url": "",
+      "sector": "nuclear"
+    },
+    {
+      "id": "kalis-deck-y1",
+      "category": "contract",
+      "status": "ongoing",
+      "title": "멀티모달 비파괴검사를 통한 교량 바닥판 손상 분석 알고리즘 및 가시화 기술 개발",
+      "summary": "여러 비파괴검사 장비로 얻은 데이터를 결합해 교량 바닥판의 손상을 분석하고, 손상 분포를 가시화하는 공동연구입니다.",
+      "year": "2025.05.15 – 2026.12.15",
+      "organization": "국토안전관리원",
+      "role": "연구책임자 송호민",
+      "image": "",
+      "url": "",
+      "sector": "bridges"
+    },
+    {
+      "id": "psc-duct-2024",
+      "category": "contract",
+      "status": "completed",
+      "title": "PSC 교량 쉬스관 내부 결함 자동 감지를 위한 인공지능 기반의 향상된 충격반향 기법 개발",
+      "summary": "프리스트레스트 콘크리트(PSC) 교량의 긴장재 보호관인 쉬스관을 대상으로, 충격반향 신호에서 내부 결함을 식별하는 알고리즘을 연구했습니다.",
+      "year": "2024.07.01 – 2024.12.31",
+      "organization": "컨택이앤씨 주식회사",
+      "role": "연구책임자 송호민",
+      "image": "",
+      "url": "",
+      "sector": "bridges"
+    },
+    {
+      "id": "concrete-ndt-2024",
+      "category": "contract",
+      "status": "completed",
+      "title": "다종 비파괴검사 기반 콘크리트 열화 추정 용역",
+      "summary": "여러 비파괴검사 기법으로 취득한 자료를 이용해 콘크리트의 열화 상태를 평가했습니다.",
+      "year": "2024.01.29 – 2024.04.19",
+      "organization": "한국건설기술연구원",
+      "role": "연구책임자 송호민",
+      "image": "",
+      "url": "",
+      "sector": "structures"
+    },
+    {
+      "id": "containment-ndt-2024",
+      "title": "원전 격납건물 열화손상 결함 탐지를 위한 비파괴검사 기법 개발",
+      "year": "2024.01.25 – 2024.08.23",
+      "organization": "(주)제이스코리아",
+      "sector": "nuclear",
+      "category": "contract",
+      "status": "completed",
+      "role": "",
+      "summary": "",
+      "image": "",
+      "url": ""
+    },
+    {
+      "id": "bridge-deck-multiphysics",
+      "title": "교량 바닥판 정밀진단을 위한 다중물리 기반 비파괴검사 기술 개발",
+      "year": "2023.06.15 – 2025.12.14",
+      "organization": "가천대학교 (교비)",
+      "sector": "bridges",
+      "category": "research",
+      "status": "completed",
+      "role": "",
+      "summary": "",
+      "image": "",
+      "url": ""
+    },
+    {
+      "id": "concrete-compressive-sensing",
+      "title": "콘크리트 구조물 정밀진단을 위한 압축센싱 기법 개발",
+      "year": "2023.05.15 – 2024.05.14",
+      "organization": "가천대학교 (교비)",
+      "sector": "structures",
+      "category": "research",
+      "status": "completed",
+      "role": "",
+      "summary": "",
+      "image": "",
+      "url": ""
+    },
+    {
+      "id": "quay-crown-2023",
+      "category": "contract",
+      "status": "completed",
+      "title": "상치 콘크리트 점검을 위한 압축 센싱 기반 탄성파 계측 용역",
+      "summary": "인천항 국제여객부두에서 초음파 어레이 영상과 지표투과레이더(GPR) 단면을 비교했습니다. 두 검사에서 공통으로 관찰된 구간을 바탕으로 포장층과 상치 콘크리트 사이의 계면 손상 의심 구간을 정리했습니다.",
+      "year": "2023.04.25 – 2023.11.30",
+      "organization": "한국건설기술연구원",
+      "role": "연구책임자 송호민",
+      "image": "",
+      "url": "",
+      "sector": "structures"
+    },
+    {
+      "id": "concrete-multimode-sensing",
+      "title": "다중 모드 센싱 및 데이터 융합 기반의 향상된 콘크리트 구조물 손상 감지 기술 개발",
+      "year": "2022.12.30 – 2025.06.29",
+      "organization": "가천대학교 (교비)",
+      "sector": "structures",
+      "category": "research",
+      "status": "completed",
+      "role": "",
+      "summary": "",
+      "image": "",
+      "url": ""
+    }
+  ],
+  "equipment": [
+    {
+      "id": "pd8000",
+      "category": "ndt",
+      "name": "PD8000",
+      "kind": "배열형 초음파 이미징",
+      "description": "콘크리트 내부 반사체의 초음파 영상화와 계측 조건 비교.",
+      "image": "/images/equipment/catalog/pd8000.webp",
+      "sourceUrl": "",
+      "specs": [
+        {
+          "label": "연구 구성",
+          "value": "8채널 / 16채널 연결 구성"
+        },
+        {
+          "label": "계측",
+          "value": "한쪽 검사면에서의 배열 계측"
+        }
+      ]
+    },
+    {
+      "id": "mira",
+      "category": "ndt",
+      "name": "A1040 MIRA",
+      "kind": "저주파 초음파 토모그래피",
+      "description": "콘크리트 모사 시험체의 공극 반사와 인접 반사체 분리 평가.",
+      "image": "/images/equipment/catalog/mira.webp",
+      "sourceUrl": "",
+      "specs": [
+        {
+          "label": "연구 구성",
+          "value": "MIRA Classic · 12채널"
+        },
+        {
+          "label": "접촉",
+          "value": "건식 접촉 배열"
+        }
+      ]
+    },
+    {
+      "id": "uk1401",
+      "category": "ndt",
+      "name": "UK1401",
+      "kind": "초음파 펄스 속도 계측",
+      "description": "콘크리트의 초음파 전달시간 및 펄스 속도 측정을 위한 휴대형 장비.",
+      "image": "/images/equipment/catalog/uk1401.webp",
+      "sourceUrl": "",
+      "specs": [
+        {
+          "label": "방식",
+          "value": "초음파 펄스 전달"
+        },
+        {
+          "label": "구성",
+          "value": "휴대형 본체"
+        }
+      ]
+    },
+    {
+      "id": "pundit",
+      "category": "ndt",
+      "name": "Pundit Lab+",
+      "kind": "초음파 펄스 속도 계측",
+      "description": "탐촉자와 수신기를 이용한 콘크리트의 초음파 전달시간 계측.",
+      "image": "/images/equipment/catalog/pundit.webp",
+      "sourceUrl": "",
+      "specs": [
+        {
+          "label": "방식",
+          "value": "송·수신 탐촉자 계측"
+        }
+      ]
+    },
+    {
+      "id": "gp8100",
+      "category": "ndt",
+      "name": "GP8100",
+      "kind": "콘크리트 GPR",
+      "description": "지표투과레이더(Ground Penetrating Radar, GPR)로 콘크리트 내부 반사체를 탐사합니다.",
+      "image": "/images/equipment/catalog/gp8100.webp",
+      "sourceUrl": "https://media.screeningeagle.com/asset/Downloads/Proceq%20GPR%20GP8000_GP8100_GP8800%20User%20Manual%20v1.0%201.pdf",
+      "specs": [
+        {
+          "label": "주파수",
+          "value": "400–4,000 MHz · 제조사 사양"
+        },
+        {
+          "label": "안테나",
+          "value": "6개 배열"
+        }
+      ]
+    },
+    {
+      "id": "gs9000",
+      "category": "ndt",
+      "name": "GS9000",
+      "kind": "지표투과레이더",
+      "description": "지표면 아래의 반사체와 지하 매설물을 조사하는 레이더 시스템.",
+      "image": "/images/equipment/catalog/gs9000.webp",
+      "sourceUrl": "",
+      "specs": [
+        {
+          "label": "방식",
+          "value": "지표면 주행형 GPR"
+        }
+      ]
+    },
+    {
+      "id": "lr-g300",
+      "category": "ndt",
+      "name": "LR-G300",
+      "kind": "철근 탐사",
+      "description": "콘크리트 내부의 철근 배치를 탐사하는 휴대형 장비.",
+      "image": "/images/equipment/catalog/lr-g300.webp",
+      "sourceUrl": "",
+      "specs": [
+        {
+          "label": "용도",
+          "value": "철근 위치 조사"
+        }
+      ]
+    },
+    {
+      "id": "pi8000",
+      "category": "ndt",
+      "name": "PI8000",
+      "kind": "충격반향(Impact-Echo)",
+      "description": "콘크리트 표면에 충격을 가한 뒤 반사된 탄성파 신호를 분석합니다.",
+      "image": "/images/equipment/catalog/pi8000.webp",
+      "sourceUrl": "",
+      "specs": [
+        {
+          "label": "기법",
+          "value": "Impact-Echo"
+        },
+        {
+          "label": "계측",
+          "value": "충격 가진과 응답 기록"
+        }
+      ]
+    },
+    {
+      "id": "pcb-086c03",
+      "category": "ndt",
+      "name": "PCB 086C03",
+      "kind": "힘 센서 내장 임팩트 해머",
+      "description": "해머에 내장된 센서로 구조물에 가한 충격력을 측정합니다.",
+      "image": "/images/equipment/catalog/pcb-086c03.webp",
+      "sourceUrl": "https://www.pcb.com/products?m=086C03",
+      "specs": [
+        {
+          "label": "감도",
+          "value": "2.25 mV/N · 제조사 사양"
+        },
+        {
+          "label": "측정 범위",
+          "value": "±2,224 N pk · 제조사 사양"
+        }
+      ]
+    },
+    {
+      "id": "ks100d",
+      "category": "ndt",
+      "name": "KS-100D",
+      "kind": "슈미트 해머",
+      "description": "콘크리트 표면의 반발도를 측정하는 장비.",
+      "image": "/images/equipment/catalog/ks100d.webp",
+      "sourceUrl": "",
+      "specs": [
+        {
+          "label": "방식",
+          "value": "표면 반발도 계측"
+        }
+      ]
+    },
+    {
+      "id": "dt-mini",
+      "category": "robots",
+      "name": "DT-mini",
+      "kind": "로봇 플랫폼",
+      "description": "센서 탑재와 이동 계측을 검토하기 위한 로봇 플랫폼.",
+      "image": "/images/equipment/catalog/dt-mini.webp",
+      "sourceUrl": "",
+      "specs": [
+        {
+          "label": "분류",
+          "value": "이동형 로봇 플랫폼"
+        }
+      ]
+    },
+    {
+      "id": "chameleon",
+      "category": "robots",
+      "name": "Chameleon Blue (카멜레온)",
+      "kind": "로봇 플랫폼",
+      "description": "현장 이동과 센서 연계를 위한 로봇 플랫폼.",
+      "image": "/images/equipment/catalog/chameleon-treeze.webp",
+      "sourceUrl": "",
+      "specs": [
+        {
+          "label": "분류",
+          "value": "이동형 로봇 플랫폼"
+        }
+      ]
+    },
+    {
+      "id": "robot-lidar",
+      "category": "other",
+      "name": "라이다(LiDAR)",
+      "kind": "레이저 거리 센서",
+      "description": "레이저로 주변 물체까지의 거리를 측정해 로봇 주위의 형상을 기록합니다.",
+      "image": "",
+      "sourceUrl": "",
+      "specs": [
+        {
+          "label": "구성",
+          "value": "로봇 탑재 장비"
+        }
+      ]
+    },
+    {
+      "id": "robot-rtk",
+      "category": "other",
+      "name": "RTK 수신기 및 안테나",
+      "kind": "위성항법 장비",
+      "description": "위성 신호와 실시간 이동측위(RTK) 보정정보를 이용해 주행 중 로봇의 위치를 기록합니다.",
+      "image": "",
+      "sourceUrl": "",
+      "specs": [
+        {
+          "label": "구성",
+          "value": "로봇 탑재 장비"
+        }
+      ]
+    },
+    {
+      "id": "robot-mini-pc",
+      "category": "other",
+      "name": "미니 PC",
+      "kind": "로봇 탑재 컴퓨터",
+      "description": "로봇에 탑재해 센서 데이터를 수집하고 주행 프로그램을 실행합니다.",
+      "image": "",
+      "sourceUrl": "",
+      "specs": [
+        {
+          "label": "구성",
+          "value": "로봇 탑재 장비"
+        }
+      ]
+    },
+    {
+      "id": "daq",
+      "category": "other",
+      "name": "DAQ",
+      "kind": "데이터 수집",
+      "description": "시험 중 센서 신호를 기록하기 위한 데이터 수집 장치.",
+      "image": "",
+      "sourceUrl": "",
+      "specs": [
+        {
+          "label": "용도",
+          "value": "센서 신호 기록"
+        }
+      ]
+    },
+    {
+      "id": "ecoflow",
+      "category": "other",
+      "name": "EcoFlow 리버2",
+      "kind": "현장 전원",
+      "description": "야외 계측 시 장비에 전원을 공급하는 휴대형 전원 장치.",
+      "image": "/images/equipment/catalog/ecoflow.webp",
+      "sourceUrl": "",
+      "specs": [
+        {
+          "label": "용도",
+          "value": "현장 계측 전원 공급"
+        }
+      ]
+    },
+    {
+      "id": "hilti",
+      "category": "other",
+      "name": "힐티 코어링 장비",
+      "kind": "콘크리트 코어 채취",
+      "description": "콘크리트를 절삭하여 파괴시험용 코어 시료를 채취하는 장비. 드릴·발전기·펌프로 구성됩니다.",
+      "image": "",
+      "sourceUrl": "",
+      "specs": [
+        {
+          "label": "구성",
+          "value": "드릴 / 발전기 / 펌프"
+        }
+      ]
+    },
+    {
+      "id": "xtr2020",
+      "category": "other",
+      "name": "XTR-2020",
+      "kind": "초음파 추출기",
+      "description": "연구실 실험 지원 장비.",
+      "image": "",
+      "sourceUrl": "",
+      "specs": [
+        {
+          "label": "장비대장 분류",
+          "value": "초음파 추출기"
+        }
+      ]
+    },
+    {
+      "id": "hct",
+      "category": "other",
+      "name": "HCT 내시경",
+      "kind": "내부 육안 관찰",
+      "description": "직접 보기 어려운 내부 공간을 관찰하는 내시경.",
+      "image": "",
+      "sourceUrl": "",
+      "specs": [
+        {
+          "label": "용도",
+          "value": "내부 공간의 영상 관찰"
+        }
+      ]
+    },
+    {
+      "id": "endoscope",
+      "category": "other",
+      "name": "구형 내시경",
+      "kind": "내부 육안 관찰",
+      "description": "내부 공간 관찰을 위한 보조 장비.",
+      "image": "",
+      "sourceUrl": "",
+      "specs": [
+        {
+          "label": "용도",
+          "value": "내부 공간의 영상 관찰"
+        }
+      ]
+    },
+    {
+      "id": "dji-mini2",
+      "category": "drones",
+      "name": "DJI Mini 2",
+      "kind": "드론",
+      "description": "구조물의 외관과 주변 환경을 영상으로 기록하는 촬영 플랫폼.",
+      "image": "/images/equipment/catalog/dji-mini2.webp",
+      "sourceUrl": "",
+      "specs": [
+        {
+          "label": "용도",
+          "value": "항공 영상 취득"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,66 @@
+{
+  "ko": [
+    {
+      "start": 0,
+      "title": "드론 외관 조사",
+      "description": "연구 구상에서는 라이다로 형상을 기록하고 열화상 카메라로 표면 온도를 조사합니다."
+    },
+    {
+      "start": 5.6,
+      "title": "결함 의심부 선정",
+      "description": "외관 조사 결과를 바탕으로 정밀 검사 영역을 설정합니다."
+    },
+    {
+      "start": 9.5,
+      "title": "결함 의심부로 로봇 이동",
+      "description": "카멜레온이 선정된 검사 영역으로 접근합니다."
+    },
+    {
+      "start": 13.3,
+      "title": "검사 영역에서 계측 준비",
+      "description": "비파괴검사(NDT) 장비를 탑재한 로봇을 격자의 시작점에 정렬합니다."
+    },
+    {
+      "start": 16,
+      "title": "ㄹ자 주행 계측",
+      "description": "카멜레온의 실제 주행 시험과 교량 검사 경로 예시를 함께 봅니다."
+    },
+    {
+      "start": 26.5,
+      "title": "교량 바닥판 내부 가시화",
+      "description": "별도로 취득한 초음파 평면 영상(C-scan)을 경로에 겹치고 단면 영상(B-scan)을 함께 표시했습니다."
+    }
+  ],
+  "en": [
+    {
+      "start": 0,
+      "title": "Drone survey of the bridge exterior",
+      "description": "The proposed workflow uses LiDAR for geometry and a thermal camera for surface temperatures."
+    },
+    {
+      "start": 5.6,
+      "title": "Selection of an area of suspected damage",
+      "description": "The drone survey informs the inspection grid."
+    },
+    {
+      "start": 9.5,
+      "title": "Robot approach",
+      "description": "Chameleon moves to the selected area."
+    },
+    {
+      "start": 13.3,
+      "title": "Preparation for measurement",
+      "description": "Chameleon carries nondestructive testing (NDT) equipment and aligns at the start of the grid."
+    },
+    {
+      "start": 16,
+      "title": "Serpentine scan",
+      "description": "The driving trial is shown beside an illustration of successive scan passes on the deck."
+    },
+    {
+      "start": 26.5,
+      "title": "Visualizing the bridge deck interior",
+      "description": "The composite overlays a separately acquired ultrasound C-scan and shows an example B-scan in section."
+    }
+  ]
+}

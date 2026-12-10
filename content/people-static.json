@@ -1,0 +1,23 @@
+[
+  {
+    "id": "ff1b42a5-0d44-4922-8fc1-c52fe2553567",
+    "name": "박은성",
+    "role": "Student",
+    "department": "software Major",
+    "bio": "",
+    "photo_url": "https://itmnowhlkfulxmybtnam.supabase.co/storage/v1/object/public/people/people/306f75c5-91ce-4681-b7c6-dc58091e90c7.jpg",
+    "sort_order": 0,
+    "email": "eunsung43@gachon.ac.kr",
+    "research_topic": "Robot Programming",
+    "member_status": "current",
+    "graduation_year": null,
+    "person_type": "student",
+    "education": "",
+    "experience": "",
+    "research_interests": "",
+    "selected_publications": "",
+    "honors": "",
+    "office": "",
+    "website": ""
+  }
+]

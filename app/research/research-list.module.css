@@ -1,0 +1,10 @@
+.archive {max-width:70rem;margin-inline:auto}
+.year {border-top:1px solid var(--line,#dbe1e4);padding:clamp(1.5rem,4vw,2.5rem) 0;scroll-margin-top:4rem}
+.year header {display:flex;align-items:baseline;gap:.8rem}
+.year h2 {font-size:clamp(1.45rem,3vw,2rem);font-weight:700}
+.year header span,.item p {color:var(--muted,#535b63)}
+.item {padding:1rem 0;max-width:82ch;scroll-margin-top:4rem}
+.item h2,.item h3 {font-size:1.125rem;font-weight:650;line-height:1.5;overflow-wrap:anywhere}
+.item p {margin-top:.35rem;line-height:1.65;white-space:pre-line}
+.item a {display:inline-block;margin-top:.5rem;text-decoration:underline;text-underline-offset:.2em}
+@media(max-width:600px){.year{padding-block:1.15rem}.item{padding-block:.8rem}}

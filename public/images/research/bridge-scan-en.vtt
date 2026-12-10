@@ -1,0 +1,25 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:05.600
+Drone survey of the bridge exterior
+The proposed workflow uses LiDAR for geometry and a thermal camera for surface temperatures.
+
+00:00:05.600 --> 00:00:09.500
+Selection of an area of suspected damage
+The drone survey informs the inspection grid.
+
+00:00:09.500 --> 00:00:13.300
+Robot approach
+Chameleon moves to the selected area.
+
+00:00:13.300 --> 00:00:16.000
+Preparation for measurement
+Chameleon carries nondestructive testing (NDT) equipment and aligns at the start of the grid.
+
+00:00:16.000 --> 00:00:26.500
+Serpentine scan
+The driving trial is shown beside an illustration of successive scan passes on the deck.
+
+00:00:26.500 --> 00:00:30.000
+Visualizing the bridge deck interior
+The composite overlays a separately acquired ultrasound C-scan and shows an example B-scan in section.

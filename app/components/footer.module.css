@@ -1,0 +1,35 @@
+.footer { background:#242628; color:#f9f8f5; }
+.main,.bottom { display:flex; justify-content:space-between; gap:30px; }
+.main { padding:38px 0 28px; }
+.affiliation {display:flex;align-items:center;gap:clamp(16px,2vw,26px);min-width:0;}
+.symbol {display:block;width:clamp(45px,4vw,64px);height:auto;flex-shrink:0;}
+@media(max-width:539px){.affiliation {align-items:flex-start;gap:14px;}.symbol {width:40px;margin-top:5px;}}
+.main p,.main address,.contact { font-size:11pt; line-height:1.8; }
+.main p { margin:0;font-size:13pt;font-weight:650; }.main address { font-style:normal; color:#c0c1bd; }
+.contact {display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:5px;}
+.external {display:flex;flex-wrap:wrap;gap:8px;align-self:flex-start;margin-left:auto;}
+.external a {display:inline-flex;align-items:center;gap:10px;padding:7px 11px;border:1px solid #666b70;border-radius:var(--radius-control);corner-shape:squircle;color:white;font-size:10pt;}
+.external a:hover {background:#3f3f3f;}
+.bottom { padding:18px 0 22px; border-top:1px solid #505253; align-items:center; color:#d3d2ce; }
+.bottom:only-child {border-top:0;}
+.bottom nav { display:flex; flex-wrap:wrap; gap:10px 26px; font-size:10pt; }
+.bottom a { display:inline-flex; align-items:center; gap:4px; }
+.footer a:hover { text-decoration:underline; text-underline-offset:4px; }
+.footer a:focus-visible { outline:2px solid #e5ab45; outline-offset:4px; }
+@media(max-width:760px) {
+ .main,.bottom { flex-direction:column; align-items:flex-start; gap:16px; }.main {padding-block:25px 22px;}
+}
+
+.top {display:grid!important;place-items:center;margin-left:auto;width:32px;height:32px;border-radius:50%;border:1px solid #75797b;}
+.top:hover {background:#444444;}
+@media(max-width:760px){.bottom{position:relative;}.top{position:absolute;right:0;top:12px;}}
+
+@media (min-width:540px) and (max-width:760px){.main{flex-direction:row;}}
+
+@media(max-width:539px){.external{margin-left:0;}.bottom{flex-direction:row;align-items:center;}.bottom .top{position:static;}}
+
+@media(max-width:899px) {
+  .footer {padding-bottom:calc(78px + env(safe-area-inset-bottom));}
+  .bottom {flex-direction:row;align-items:center;gap:12px;}
+  .bottom .top {position:static;margin-left:0;width:44px;height:44px;}
+}

@@ -1,0 +1,41 @@
+.page { padding-block:34px 80px; max-width:1080px; color:var(--ink); }
+.page h1 { margin:26px 0 24px; font-size:24pt; font-weight:720; letter-spacing:-.045em; }
+.profile { display:grid; grid-template-columns:1fr 1fr; gap:40px; align-items:center; border-block:2px solid #21455e; padding:30px 0; }
+.identity { display:flex; align-items:center; gap:24px; }
+.identity img { width:120px; height:150px; object-fit:cover; flex:none; }
+.identity h2 { font-weight:700; font-size:21pt; letter-spacing:-.04em; }
+.identity p { margin-top:4px; color:var(--muted); font-size:14pt; }
+.facts { display:grid; gap:6px; font-size:12pt; }
+.facts div { display:grid; grid-template-columns:70px 1fr; gap:10px; }
+.facts dt,.yearGroup span,.row small { color:var(--muted); }
+.facts dd { margin:0; overflow-wrap:anywhere; }
+.facts a:hover,.years a:hover { color:var(--muted); text-decoration:underline; }
+.row,.yearGroup { display:grid; grid-template-columns:minmax(100px,21%) 1fr; gap:20px; border-bottom:1px solid #d6e1e6; padding:25px 0; }
+.page h2,.yearGroup h3 { line-height:1.35; }
+.row h2,.papers h2 { font-size:17pt; font-weight:700; letter-spacing:-.035em; }
+.education { padding-left:18px; list-style:disc; }
+.education li + li { margin-top:6px; }
+.row strong { color:var(--muted); font-size:12pt; }
+.row small,.yearGroup span { font-size:11pt; }
+.bio { white-space:pre-line; line-height:1.8; }
+.papers { margin-top:34px; }
+.papers header { display:flex; gap:12px; align-items:baseline; }
+.papers header span { color:var(--muted); }
+.years { display:flex; flex-wrap:wrap; column-gap:20px; row-gap:6px; margin:12px 0 0; padding:10px 0; border-block:1px solid #b9cbd4; }
+.years a { padding:3px 0; font-weight:600; color:var(--muted); }
+.yearGroup, .yearGroup li[id] { scroll-margin-top:70px; }
+.yearGroup h3 { font-size:18pt; font-weight:650; color:var(--muted); }
+.yearGroup ul { list-style:none; min-width:0; }
+.yearGroup li + li { margin-top:16px; }
+.yearGroup li p,.row p,.education { font-size:12pt; line-height:1.65; }
+.yearGroup li p { overflow-wrap:anywhere; font-weight:550; }
+@media(max-width:700px) {
+ .page { padding-block:20px 48px; }
+ .profile { grid-template-columns:1fr; gap:20px; padding:22px 0; }
+ .identity { gap:17px; }
+ .identity img { width:96px; height:120px; }
+ .row,.yearGroup { grid-template-columns:1fr; gap:10px; padding:20px 0; }
+ .page h1 { font-size:21pt; }
+}
+
+.identity img {border-radius:var(--radius-control);corner-shape:squircle;}

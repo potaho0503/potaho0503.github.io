@@ -1,0 +1,1 @@
+export default {output:"export",trailingSlash:true,images:{unoptimized:true},basePath:process.env.LAB_STATIC_LANGUAGE==="en"?"/en":"",env:{NEXT_PUBLIC_GITHUB_PAGES:"true",NEXT_PUBLIC_STATIC_LANGUAGE:process.env.LAB_STATIC_LANGUAGE||"ko"}};

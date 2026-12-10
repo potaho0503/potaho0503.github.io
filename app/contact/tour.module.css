@@ -1,0 +1,28 @@
+.tour {padding-block:24px 52px;scroll-margin-top:110px;}
+.head {display:flex;align-items:center;justify-content:space-between;gap:12px 22px;flex-wrap:wrap;margin-bottom:16px;}
+.head>div {display:inline-flex;padding:3px;border:1px solid #c4d1ce;border-radius:24px;background:#eff4f2;}
+.head button {border-radius:20px;padding:8px 15px;min-height:38px;font-size:11pt;color:var(--muted);}
+.head button[aria-pressed=true] {background:#404040;color:#fff;}
+.layout {overflow:hidden;display:grid;grid-template-columns:minmax(0,1.8fr) minmax(260px,1fr);border:1px solid #c8d3d0;border-radius:var(--radius-card);corner-shape:squircle;background:#fff;}
+.stage {position:relative;overflow:hidden;min-height:325px;background:#e3e3e3;}
+.stage {background:#dce6df url(/images/campus/global-campus.svg) center/cover;}
+.model {position:absolute;width:100%;height:100%;inset:0;display:block;touch-action:pan-y;cursor:grab;}
+.model:active {cursor:grabbing;}
+.orbit {position:absolute;right:12px;top:12px;display:flex;border-radius:22px;overflow:hidden;border:1px solid #bacbc6;background:#ffffffed;}
+.orbit button {min-width:40px;height:40px;display:grid;place-items:center;color:var(--ink);}
+.orbit button:hover {background:#eaeaea;}
+.orbit button:focus-visible {outline-offset:-4px;}
+.credit {position:absolute;left:0;bottom:0;display:flex;flex-wrap:wrap;gap:8px;padding:3px 7px;background:#ffffffe8;color:var(--muted);font-size:8pt;}
+.credit a {font:inherit;color:inherit;}
+.itinerary {padding:clamp(16px,2vw,32px);}
+.itinerary ol {list-style:none;padding:0;margin:0;}
+.itinerary li+li{border-top:1px solid #dce3e1;}
+.itinerary button {display:flex;align-items:center;gap:12px;text-align:left;padding:10px 0;width:100%;min-height:46px;font-size:12pt;}
+.dot {display:grid;place-items:center;flex:none;width:25px;height:25px;border:1px solid #b8c9c7;color:var(--muted);border-radius:50%;font-size:10pt;font-variant-numeric:tabular-nums;}
+.itinerary button[aria-current=step]{color:var(--muted);font-weight:690;}
+.itinerary button[aria-current=step] .dot {color:#fff;background:#4b4b4b;border-color:#4b4b4b;}
+.itinerary svg {margin-left:auto;opacity:.55;}
+.itinerary p {margin:16px 0 0;line-height:1.75;font-size:11pt;color:var(--muted);word-break:keep-all;}
+.links {display:flex;gap:8px 24px;flex-wrap:wrap;margin-top:12px;}
+@media(max-width:750px){.layout{grid-template-columns:1fr;}.stage{min-height:235px;}.itinerary{padding:10px 18px 16px;}.head button{padding-inline:12px;}.tour{padding-bottom:36px;}}
+

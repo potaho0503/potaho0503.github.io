@@ -1,0 +1,25 @@
+# 교량 검사 콘셉트 이미지
+
+내장 이미지 생성 도구로 제작했습니다. 실제 연구실의 수행 장면을 뜻하지 않습니다.
+
+## 교량 점검 드론
+
+Use case: photorealistic-natural. Asset type: landscape academic research laboratory website hero image, 3:2 aspect ratio. Primary request: a sober, realistic editorial concept photograph of autonomous BRIDGE INSPECTION, no people. Scene: a real-looking large concrete highway bridge crossing a river in Korea, seen from its maintenance walkway near a pier; long concrete girders and piers visibly recede across the river. Subject: an industrial inspection quadcopter with a small gimbal camera flying a safe short distance beside a concrete bridge pier, inspecting the concrete surface. The drone must be clearly recognizable, approximately 18 percent of frame width, realistic propellers and camera, physically plausible scale and position. Bridge structure, concrete textures, river and distant green hills make context unambiguous. Soft daylight, professional engineering field photography, natural neutral colors, crisp detail, modest imperfections, realistic optics. Compose the drone within the central 60 percent so a 1.45:1 web crop retains it. No humans, faces, logos, watermark, diagrams, text, glowing laser beams, fake holograms, neon blue, sci-fi features, generic tech backgrounds. This is a concept illustration and must not imply a documented achievement of a particular laboratory.
+
+저장 위치: `C:/Users/홍승호/Desktop/song-research-group/song-research-group/public/images/research/bridge-drone.webp`
+
+## 교량 계측 로봇
+
+Use case: photorealistic-natural. Asset type: landscape 3:2 website hero photograph for an academic infrastructure inspection automation lab. Make an authentic-looking editorial CONCEPT photograph with no people: a compact four-wheeled autonomous ground robot carrying a downward-facing ground penetrating radar sensor and a small LiDAR unit is surveying the concrete deck of a large cable-stayed road bridge in Korea. Foreground robot occupies about one quarter of frame, industrial engineering prototype with rubber wheels, aluminum frame, realistic wiring and modest wear, sensor physically close to the concrete surface, no fictional markings. The bridge's actual structural context must be unmistakable: tall cable-stayed tower and diagonal cables recede into distance, wide bridge deck and safety barriers with river and hills beyond. Robot stays on a closed maintenance strip, no traffic beside it. Natural overcast daylight, neutral real-world concrete and metal colors, crisp professional engineering field photography. Camera low near deck height, medium-wide view. No humans, faces, text, watermarks, logos, glowing scan waves, neon, holograms, humanoid robot, futuristic spaceship or stylized 3D render. Keep robot and bridge tower inside the central 65 percent for a 1.45:1 website crop. This is a conceptual research direction image, not evidence of a particular laboratory's actual deployment.
+
+저장 위치: `C:/Users/홍승호/Desktop/song-research-group/song-research-group/public/images/research/bridge-robot.webp`
+
+
+## 현재 사용: 교량 계측 배너 편집본
+
+사용자가 제공한 PPT 그림을 내장 이미지 생성 도구로 편집했습니다. 이전의 사진형 콘셉트 두 장은 첫 화면에서 사용하지 않습니다. 3D 그림은 사용자 제공 원본입니다.
+
+Edit the supplied bridge inspection illustration into a restrained, professional engineering visualization for a real university laboratory WEBSITE banner, not a presentation slide. Output an ultra-wide landscape image approximately 3:1. Preserve the recognizable concrete highway bridge, its diagonal perspective, piers, traffic lane geometry, and the compact dark olive inspection robot with its sensor mast shown in the reference. The robot is moving along the bridge deck while a low-opacity, subtle cyan-to-ochre measurement map lies registered flat on the already surveyed bridge surface behind it. The map is only a conceptual layer, not glowing light: restrained saturation, concrete texture and lane markings remain visible. Enlarge the bridge scene to use the entire wide canvas, leave modest white or very pale gray surroundings, and make a single coherent view. REMOVE the entire right-hand zoom inset, all red dashed boxes, connectors, arrows, circular sensor thumbnails, every text label, and the abstract glossy blue swoosh background. Retain one plausible robot on the deck, natural industrial proportions and materials, straight railings, consistent engineering geometry. A sober CAD/architectural visualization finish with subtle ambient shadows, clean edges and realistic concrete material; avoid the oversmoothed glossy CGI or generic AI marketing look. No humans, no invented futuristic robot, no holograms, no laser rays, no neon, no giant legend, no logos, no watermarks, no title or other text. Keep the whole useful bridge/robot scene within the central 90 percent of the wide canvas, do not crop away the deck or add a second inset. This is a conceptual illustration of mobile bridge sensing, not experimental evidence.
+
+
+저장 위치: `C:/Users/홍승호/Desktop/song-research-group/song-research-group/public/images/research/bridge-survey-banner-v2.webp`

@@ -1,0 +1,59 @@
+[
+  {
+    "id": "ksmi-fall-presentation",
+    "date": "2026-04-09",
+    "award": [
+      "우수논문발표상",
+      "Outstanding Paper Presentation Award"
+    ],
+    "event": [
+      "한국구조물진단유지관리공학회 · 2025년 가을 학술발표회",
+      "KSMI · 2025 Fall Conference"
+    ],
+    "paper": [
+      "GPR 및 머신러닝을 활용한 아스팔트 포장 바닥판 열화 상태 분류 기법 개발",
+      "Classifying deterioration in asphalt-covered bridge decks using GPR and machine learning"
+    ],
+    "authors": "강준구, 김영진, 김현수, 송호민",
+    "file": "/documents/awards/ksmi-2025-fall.webp",
+    "thumbnail": "/documents/awards/ksmi-2025-fall-thumb.webp"
+  },
+  {
+    "id": "ksre-spring-paper",
+    "date": "2026-03-13",
+    "award": [
+      "우수논문상",
+      "Outstanding Paper Award"
+    ],
+    "event": [
+      "한국도로학회 · 2026년 봄학술대회",
+      "Korean Society of Road Engineers · 2026 Spring Conference"
+    ],
+    "paper": [
+      "교량 포트홀 발생 위험 지점 사전 검출을 위한 딥러닝 기반 GPR 데이터 분석 기술 개발",
+      "Deep learning analysis of GPR data to identify bridge deck locations at risk of potholes"
+    ],
+    "authors": "강준구, 김현수, 김동준, 송호민",
+    "file": "/documents/awards/ksre-2026.pdf",
+    "thumbnail": "/documents/awards/ksre-2026-thumb.webp"
+  },
+  {
+    "id": "ksce-convention-paper",
+    "date": "2025-11-14",
+    "award": [
+      "우수논문상",
+      "Outstanding Paper Award"
+    ],
+    "event": [
+      "대한토목학회 · KSCE 2025 CONVENTION",
+      "Korean Society of Civil Engineers · KSCE 2025 Convention"
+    ],
+    "paper": [
+      "GPR 및 딥러닝 적용을 통한 아스팔트 포장 바닥판 열화깊이 추정",
+      "Estimating deterioration depth in asphalt-covered bridge decks using GPR and deep learning"
+    ],
+    "authors": "강준구, 김영진, 김현수, 송호민",
+    "file": "/documents/awards/ksce-2025.webp",
+    "thumbnail": "/documents/awards/ksce-2025-thumb.webp"
+  }
+]

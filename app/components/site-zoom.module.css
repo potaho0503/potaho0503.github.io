@@ -1,0 +1,14 @@
+.dock {position:fixed;right:max(12px,env(safe-area-inset-right));bottom:max(12px,env(safe-area-inset-bottom));z-index:14;display:grid;justify-items:end;gap:6px;font-variant-numeric:tabular-nums;color:#202526;}
+.trigger,.panel {background:#fffffff5;border:1px solid #d5d9da;border-radius:22px;box-shadow:0 2px 12px #18212210;}
+.trigger {display:flex;align-items:center;justify-content:center;gap:7px;min-height:36px;padding:6px 12px;font-size:13px;font-weight:600;}
+.panel {display:flex;padding:3px;}
+.panel button {display:grid;place-items:center;min-width:38px;min-height:38px;border-radius:18px;padding:4px 8px;font-size:14px;}
+.panel button:is(:hover,:focus-visible):enabled,.trigger:hover {background:#f1f4f4;}
+.panel button:disabled {opacity:.35;}
+@media print {.dock{display:none;}}
+
+@media(max-width:899px) {
+  .dock {position:relative;z-index:2;right:auto;bottom:auto;margin-left:auto;}
+  .panel {position:absolute;right:0;bottom:calc(100% + 6px);}
+  .trigger,.panel button {min-height:44px;}
+}

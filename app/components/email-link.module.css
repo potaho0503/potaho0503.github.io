@@ -1,0 +1,8 @@
+.dialog {position:fixed;inset:0;margin:auto;width:min(340px,calc(100vw - 40px));padding:0;background:white;color:var(--ink);border:1px solid #dadee2;border-radius:var(--radius-card);corner-shape:squircle;box-shadow:0 16px 54px #10182024;text-align:left;}
+.dialog::backdrop {background:#10182065;}
+.inner {padding:22px;}
+.head {display:flex;align-items:center;justify-content:space-between;gap:20px;font-size:16pt;}
+.head button {width:36px;height:36px;display:grid;place-items:center;border-radius:50%;}
+.recipient {display:block;font-size:11pt;color:var(--muted);overflow-wrap:anywhere;margin:2px 0 16px;}
+.dialog .inner a {display:flex;justify-content:space-between;align-items:center;width:100%;min-height:44px;padding:7px 3px;border-top:1px solid #e2e5e7;color:var(--ink);font-size:12pt;text-decoration:none;}
+.dialog .inner a:is(:hover,:focus-visible) {text-decoration:underline;text-underline-offset:4px;}

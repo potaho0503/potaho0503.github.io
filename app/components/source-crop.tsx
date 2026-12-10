@@ -1,0 +1,2 @@
+type Props={src:string;label:string;x:number;y:number;width:number;height:number;sourceWidth:number;sourceHeight:number};
+export function SourceCrop({src,label,x,y,width,height,sourceWidth,sourceHeight}:Props){return <svg viewBox={`0 0 ${width} ${height}`} role="img" aria-label={label} className="source-crop" preserveAspectRatio="xMidYMid meet"><image href={src} x={-x} y={-y} width={sourceWidth} height={sourceHeight}/></svg>}

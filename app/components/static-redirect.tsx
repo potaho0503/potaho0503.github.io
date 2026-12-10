@@ -1,0 +1,1 @@
+"use client";import {useEffect} from "react";export function StaticRedirect({href}:{href:string}){useEffect(()=>{location.replace(href+location.hash);},[href]);return <p><a href={href}>페이지로 이동 · Open page</a></p>;}
