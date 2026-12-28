@@ -1,0 +1,10 @@
+.list{grid-column:1/-1;min-width:0;margin-top:-10px;border-top:1px solid var(--line);overflow-wrap:anywhere}
+.list summary,.scholar,.list>a{color:#155968;cursor:pointer;font-weight:650;line-height:1.5;padding:11px 0}
+.scholar,.list>a{display:inline-block;text-decoration:underline;text-underline-offset:4px}
+.list span{font-variant-numeric:tabular-nums;margin-left:4px}
+.list ul{list-style:none;padding:0;margin:0}
+.list li,.list section{padding:16px 0;border-bottom:1px solid var(--line)}
+.list h4{font-size:1.04rem;font-weight:650;line-height:1.45;margin:5px 0}
+.list p,.list small{color:var(--muted);font-size:.92rem;line-height:1.6;margin:0}
+.list a:hover,.list a:focus-visible{text-decoration:underline;text-underline-offset:3px}
+@media(prefers-color-scheme:dark){.list summary,.scholar,.list>a{color:var(--accent)}}

@@ -1,3 +1,5 @@
+import {janProfile} from "./jan-profile";
+import paperStyle from "./papers.module.css";
 import { MemberPublications } from "./member-publications";
 import { UserRound } from "lucide-react";
 import type { getLabMembers } from "../../lib/current-members";
@@ -16,7 +18,8 @@ export function MemberDirectory({members, label, t, grouped = false}: DirectoryP
   const english = t.language === "en";
   const Name = grouped ? "h3" : "h2";
   return <ul className={styles.members} aria-label={label}>
-    {members.map(member => {
+    {members.map(entry => {
+      const member = entry.name === "Jan" ? {...entry,...janProfile} : entry;
       const primaryName = english && member.englishName ? member.englishName : member.name;
       const secondName = english && member.englishName ? member.name : member.englishName;
       const undergraduate = member.role === "학부연구생" && !member.alumni;
@@ -42,10 +45,12 @@ export function MemberDirectory({members, label, t, grouped = false}: DirectoryP
           {member.education && <p className={styles.multiline}>{member.education}</p>}
           {member.topic && <p>{t(member.topic)}</p>}
           {member.bio && <p className={styles.multiline}>{t(member.bio)}</p>}
-          <MemberPublications name={member.name} english={english}/>
+          {entry.name==="Jan" && <a href={janProfile.scholar} target="_blank" rel="noopener noreferrer" className={paperStyle.scholar}>Google Scholar ↗</a>}
           {member.email && <div className={styles.email}><EmailLink email={member.email}/></div>}
         </div>
+        <MemberPublications name={member.name} english={english}/>
       </li>;
     })}
   </ul>;
 }
+
