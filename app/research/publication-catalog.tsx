@@ -12,7 +12,7 @@ export function PublicationCatalog({initial}:{initial:Publication[]}) {
   const papers=usePublications(initial);
   const [author,setAuthor]=useState(""),[status,setStatus]=useState("");
   useEffect(()=>{
-    const follow=()=>{const q=new URLSearchParams(location.search);setAuthor(authorKey(q.get("author")??""));setStatus(q.get("status")??"");};
+    const follow=()=>{const q=new URLSearchParams(location.search);setAuthor(authorKey(q.get("author")??""));setStatus(Object.hasOwn(publicationStatuses,q.get("status")??"")?q.get("status")!:"");};
     follow();window.addEventListener("popstate",follow);
     return ()=>window.removeEventListener("popstate",follow);
   },[]);
@@ -24,6 +24,7 @@ export function PublicationCatalog({initial}:{initial:Publication[]}) {
   const authors=[...new Set(papers.flatMap(p=>p.authors.map(authorKey)))].sort((a,b)=>authorLabel(a,en).localeCompare(authorLabel(b,en),t.language));
   const visible=papers.filter(p=>(!author || p.authors.some(a=>authorIs(a,author))) && (!status || p.status===status));
   const years=[...new Set(visible.map(p=>p.year))];
+  const statuses=(Object.keys(publicationStatuses) as PublicationStatus[]).filter(key=>key===status||papers.some(p=>p.status===key));
   const filtered=Boolean(author||status);
   return <>
     <div className={styles.filters}>
@@ -31,9 +32,9 @@ export function PublicationCatalog({initial}:{initial:Publication[]}) {
         <option value="">{en?"All authors":"전체 저자"}</option>{author && !authors.includes(author) && <option value={author}>{authorLabel(author,en)}</option>}
         {authors.map(a=><option key={a} value={a}>{authorLabel(a,en)}</option>)}
       </select></label>
-      <label>{en?"Publication status":"논문 상태"}<select value={status} onChange={e=>change("status",e.target.value)}>
-        <option value="">{en?"All statuses":"전체 상태"}</option>{Object.entries(publicationStatuses).map(([key,label])=><option key={key} value={key}>{label[en?1:0]}</option>)}
-      </select></label>
+      {statuses.length>1 && <label>{en?"Publication status":"논문 상태"}<select value={status} onChange={e=>change("status",e.target.value)}>
+        <option value="">{en?"All statuses":"전체 상태"}</option>{statuses.map(key=><option key={key} value={key}>{publicationStatuses[key][en?1:0]}</option>)}
+      </select></label>}
       <p role="status">{visible.length}{en?" publications":"편"}</p>
       {filtered && <button type="button" onClick={()=>{const url=new URL(location.href);url.search="";url.hash="";history.pushState(history.state,"",url);setAuthor("");setStatus("");}}>{en?"Clear filters":"조건 초기화"}</button>}
     </div>

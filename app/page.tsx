@@ -5,7 +5,7 @@ import { projectHistory, projectYearSpan } from "../lib/project-history";
 import { getPublicSiteContent } from "../lib/public-site-content";
 import { getActivityAlbums } from "../lib/public-activity-albums";
 import { publicationAnchor } from "../lib/publication-anchor";
-import publications from "../content/homin-song-publications.json";
+import {authorIs,isAchievement,publications} from "../lib/publications";
 import { AlbumStrip } from "./components/album-strip";
 import { HomeHero } from "./components/home-hero";
 import { LabPhotoFeature } from "./components/lab-photo-feature";
@@ -18,7 +18,7 @@ export default async function Home() {
   const t=await getTranslator();
   const site=await getPublicSiteContent();
   const projects=projectHistory(site.projects).map(p=>({label:p.title,meta:projectYearSpan(p.year),href:"/projects#"+p.id}));
-  const papers=publications.map(p=>({label:p.title,meta:String(p.year),href:"/people/professor#"+publicationAnchor(p.title)}));
+  const papers=publications.filter(p=>isAchievement(p)&&p.authors.some(a=>authorIs(a,"송호민"))).map(p=>({label:p.title,meta:String(p.year),href:"/people/professor#"+publicationAnchor(p.title)}));
   const areas=[...site.areas].sort((a,b)=>Number(b.id==="ndt")-Number(a.id==="ndt"));
   const albums=await getActivityAlbums(t.language==="en");
   const surveys=albums.filter(album=>album.category==="fieldwork" && album.photos.length)

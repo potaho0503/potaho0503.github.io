@@ -7,8 +7,7 @@ import { labContact } from "../../../lib/lab-contact";
 import type { Metadata } from "next";
 import { getPeople } from "../../../lib/content";
 import { publicationAnchor } from "../../../lib/publication-anchor";
-import publications from "../../../content/homin-song-publications.json";
-import {publications as publicationRecords} from "../../../lib/publications";
+import {authorIs,isAchievement,publications as allPublications} from "../../../lib/publications";
 import {LivePublicationDetails} from "../../research/live-publication-details";
 import { PeopleTabs, ProfessorProfile, peopleCategory } from "../people-components";
 import styles from "./profile.module.css";
@@ -19,6 +18,7 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 
+const publications = allPublications.filter(paper => isAchievement(paper) && paper.authors.some(author => authorIs(author,"송호민")));
 const years = Array.from(new Set(publications.map(paper => paper.year)));
 const experience = [
   "2022.03 – 현재   가천대학교 조교수",
@@ -61,10 +61,10 @@ export default async function ProfessorPage() {
       value && <section className={styles.row} key={label}><h2>{label}</h2><p className={styles.bio}>{value.split("\n").map(t).join("\n")}</p></section>)}
     <section className={styles.papers} aria-labelledby="publication-title">
       <header><h2 id="publication-title">{t("논문 실적")}</h2><span>{publications.length}{t("편")}</span></header>
-      <SectionTabs links anchors followActiveOnTouch label={t("논문 발표 연도")}>{years.map(year => <a key={year} href={`#papers-${year}`}>{year}</a>)}</SectionTabs>
-      {years.map(year => <section id={`papers-${year}`} className={styles.yearGroup} key={year}>
+      <SectionTabs links anchors followActiveOnTouch label={t("논문 발표 연도")}>{years.map(year => <a key={String(year)} href={`#papers-${year}`}>{year}</a>)}</SectionTabs>
+      {years.map(year => <section id={`papers-${year}`} className={styles.yearGroup} key={String(year)}>
         <h3>{year}</h3><ul>{publications.filter(paper => paper.year === year).map(paper =>
-          <li id={publicationAnchor(paper.title)} key={paper.title}><p>{paper.title}</p><LivePublicationDetails paper={publicationRecords.find(record=>record.title===paper.title)!} english={t.language==="en"}/></li>)}</ul>
+          <li id={publicationAnchor(paper.title)} key={paper.id}><p>{paper.title}</p><LivePublicationDetails paper={paper} english={t.language==="en"}/></li>)}</ul>
       </section>)}
     </section>
     <section className={styles.row}><h2>{t("학술활동")}</h2><div><strong>2022</strong><p>{t("비접촉식 초음파 계측을 통한 콘크리트 분산균열의 감지 및 특성화")}</p><small>{t("한국콘크리트학회 2022년도 가을 학술대회")}</small></div></section>
