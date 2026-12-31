@@ -26,7 +26,6 @@ export default async function Page() {
 
   const english = t.language === "en";
   const active = members.filter(member => !member.alumni);
-  const former = members.filter(member => member.alumni && !member.graduationYear);
   const sections = groups.map(({role, en}) => ({
     title:english ? en : role, records:active.filter(member => member.role === role),
   }));
@@ -42,10 +41,6 @@ export default async function Page() {
         <h2>{section.title}</h2>
         <MemberDirectory members={section.records} label={section.title} t={t} grouped/>
       </section>)}
-      {english && former.length > 0 && <section id="former-researchers" className={styles.courseGroup}>
-        <h2>Former researchers</h2>
-        <MemberDirectory members={former} label="Former researchers" t={t} grouped/>
-      </section>}
     </div>
   </main>;
 }
