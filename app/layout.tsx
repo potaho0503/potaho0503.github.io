@@ -17,7 +17,7 @@ export async function generateMetadata(): Promise<Metadata> {
     ? "가천대학교 건설환경공학과 " + name + ". 드론·로봇 계측과 멀티모달 AI를 활용한 구조물 유지관리 자동화를 연구합니다."
     : "The " + name + " at Gachon University studies automated structural inspection using drones, robots and multimodal AI.";
   return {
-    metadataBase: new URL("https://gachon-smart-sensing-nde.song-s-lab-6414.chatgpt.site"),
+    metadataBase: new URL("https://potaho0503.github.io"),
     openGraph: {type:"website",siteName:labNames.en,title:name+" | "+school,description,locale:language==="ko"?"ko_KR":"en_US",images:[{url:"/images/research/lab-equipment-share-v1.jpg",width:1200,height:630,alt:language==="ko"?"스마트 센싱 및 비파괴검사 연구실의 한글·영문명과 GS9000, 카멜레온, MIRA, 드론":"Smart Sensing and NDE Laboratory with the GS9000, Chameleon robot, MIRA and drone"}]},
     title: {default: name + " | " + school, template: "%s | " + name},
     description,
