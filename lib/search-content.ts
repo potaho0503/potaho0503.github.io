@@ -64,9 +64,9 @@ export async function getSearchIndex(){
  );
  for (const member of members) {
    entries.push({id:"member-"+member.id,category:"구성원",title:language==="en" ? member.englishName || member.name : member.name,
-     description:[member.outcome || member.role,member.employer,member.department].filter(Boolean).map(v=>t(v!)).join(" · "),
-     keywords:[member.name,member.englishName,member.role,member.academicRole,member.graduationYear ? "졸업 졸업생 Alumni" : member.alumni ? "이전 연구원 Former researchers" : "",member.employer,member.department,member.topic].filter(Boolean).join(" "),
-     href:(member.alumni && (language === "ko" || member.graduationYear) ? "/people/alumni" : "/people/students")+"#member-"+encodeURIComponent(member.id)});
+     description:[member.role,member.employer,member.department].filter(Boolean).map(v=>t(v!)).join(" · "),
+     keywords:[member.name,member.englishName,member.role,member.academicRole,member.alumni ? "졸업 졸업생 Alumni" : "",member.employer,member.department,member.topic].filter(Boolean).join(" "),
+     href:(member.alumni ? "/people/alumni" : "/people/students")+"#member-"+encodeURIComponent(member.id)});
  }
  return {entries:entries as SearchEntry[],partial};
 }
