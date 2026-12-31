@@ -23,7 +23,7 @@ const roster: RosterEntry[] = [
   ...["정근영","신재인","박석훈","성민석","박은성"].map(name => ({
     name, email:undergraduateEmails[name], role:"학부연구생", year:3,
     photo:name === "신재인" ? "/images/people/shin-jaein.png" : undefined,
-    department:name === "박은성" ? "소프트웨어학과" : civil,
+    department:name === "박은성" ? "인공지능학과" : civil,
   })),
   {name:"한기표", englishName:"Gipyo Han", employer:"대한이앤씨", graduationYear:2025, role:"학사·석사 졸업", department:"가천대학교 건설환경공학과", alumni:true, photo:"/images/people/kim-gipyo.png"},
   {name:"김영진", englishName:"Yeongjin Kim", role:"", department:"", alumni:true, outcome:"연구실 활동 후 취업", lastActiveYear:2025},
