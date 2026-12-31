@@ -1,7 +1,6 @@
 "use client";
 
 import { campusDirectionsURL, labContact } from "../../lib/lab-contact";
-import { SiteZoom } from "./site-zoom";
 import { EmailLink } from "./email-link";
 import Link from "next/link";
 import { ArrowUp } from "lucide-react";
@@ -39,7 +38,6 @@ export function Footer() {
             <Link href="/contact">{t("오시는 길")}</Link>
             <Link href="/research/resources">{t("연구 자료")}</Link>
           </nav>}
-          <SiteZoom english={t.language==="en"}/>
           <a className={styles.top} href="#site-top" aria-label={t("맨 위로")}>
             <ArrowUp size={17} aria-hidden="true"/>
           </a>

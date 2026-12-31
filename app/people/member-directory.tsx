@@ -14,6 +14,13 @@ type DirectoryProps = {
   t: Awaited<ReturnType<typeof getTranslator>>;
 };
 
+function monthLabel(date: string, english: boolean) {
+  const [year, month] = date.split("-").map(Number);
+  return english
+    ? new Date(Date.UTC(year, month - 1)).toLocaleDateString("en-US", {year:"numeric", month:"short", timeZone:"UTC"})
+    : `${year}.${String(month).padStart(2, "0")}`;
+}
+
 export function MemberDirectory({members, label, t, grouped = false}: DirectoryProps) {
   const english = t.language === "en";
   const Name = grouped ? "h3" : "h2";
@@ -36,12 +43,14 @@ export function MemberDirectory({members, label, t, grouped = false}: DirectoryP
           <Name>{primaryName}
             {secondName && <span lang={english ? "ko" : "en"}>{secondName}</span>}
           </Name>
-          {(role || year) && !member.outcome && <p className={styles.role}>{[role, year].filter(Boolean).join(" · ")}</p>}
+          {(role || year) && <p className={styles.role}>{[role, year].filter(Boolean).join(" · ")}</p>}
+          {member.startDate && <p className={styles.role}>{english ? member.academicRole : member.role} · {monthLabel(member.startDate, english)} –</p>}
           {member.department && <p>{t(member.department)}</p>}
-          {member.outcome && <p className={styles.role}>{t(member.outcome)}</p>}
-          {member.lastActiveYear && <p>{english ? "Active through " + member.lastActiveYear : "활동 기간 · ~" + member.lastActiveYear}</p>}
-          {(member.alumni || member.employer) && <p>{t("현재 소속")}{member.employer ? " · " + t(member.employer) : ""}</p>}
-          {member.graduationYear && <p>{english ? "Class of " + member.graduationYear : member.graduationYear + "년 졸업"}</p>}
+          {member.bachelorDate && <p>{english ? "B.S." : "학부 졸업"} · {monthLabel(member.bachelorDate, english)}</p>}
+          {member.employer && <p>{t("현재 소속")} · {t(member.employer)}</p>}
+          {member.graduationYear && <p>{english
+            ? `Class of ${member.graduationMonth ? monthLabel(`${member.graduationYear}-${member.graduationMonth}`, true) : member.graduationYear}`
+            : `${member.graduationYear}년${member.graduationMonth ? ` ${member.graduationMonth}월` : ""} 졸업`}</p>}
           {member.education && <p className={styles.multiline}>{member.education}</p>}
           {member.topic && <p>{t(member.topic)}</p>}
           {member.bio && <p className={styles.multiline}>{t(member.bio)}</p>}

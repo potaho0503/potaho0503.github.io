@@ -15,7 +15,7 @@ async function request(token:string,path:string,init:RequestInit={}) {
   } catch {throw new StoreError("GitHub에 연결하지 못했습니다. 인터넷 연결을 확인해 주세요.");}
   if(response.ok)return response.json();
   if(response.status===401)throw new StoreError("토큰이 잘못되었거나 만료되었습니다. 새 토큰으로 다시 로그인해 주세요.",401);
-  if(response.status===403||response.status===404)throw new StoreError("이 토큰에는 홈페이지 저장소를 수정할 권한이 없습니다. Contents 권한이 Read and write인지 확인해 주세요.",response.status);
+  if(response.status===403||response.status===404)throw new StoreError("이 토큰에는 홈페이지 저장소를 수정할 권한이 없습니다. 저장소 초대를 수락했는지, 토큰 권한이 Contents: Read and write 또는 public_repo인지 확인해 주세요.",response.status);
   throw new StoreError("GitHub 저장 중 오류가 발생했습니다. 잠시 후 다시 시도해 주세요. ("+response.status+")",response.status);
 }
 export async function signIn(token:string):Promise<string> {

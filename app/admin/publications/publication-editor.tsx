@@ -12,6 +12,8 @@ const statusName=(status:PublicationStatus)=>publicationStatuses[status][0];
 const splitAuthors=(value:string)=>value.split(/[;；\n]/).map(a=>a.trim()).filter(Boolean);
 const describe=(error:unknown)=>error instanceof Error?error.message:"입력 내용을 확인해 주세요.";
 const tokenPage="https://github.com/settings/personal-access-tokens/new?"+new URLSearchParams({name:"연구실 논문 관리",description:"연구실 홈페이지 논문 상태 수정",target_name:siteRepository.owner,expires_in:"366",contents:"write"});
+// GitHub has no fine-grained tokens for collaborators on a personal repository, so they need a classic one.
+const invitedTokenPage="https://github.com/settings/tokens/new?"+new URLSearchParams({description:"연구실 논문 관리",scopes:"public_repo"});
 
 function remember(token:string|null) {
   try {if(token)sessionStorage.setItem(sessionKey,token);else sessionStorage.removeItem(sessionKey);} catch {/* storage blocked: stay signed in for this page only */}
@@ -26,12 +28,19 @@ function SignIn({busy,onSubmit}:{busy:boolean;onSubmit:(token:string)=>void}) {
       <label>GitHub 토큰<input type="password" name="token" autoComplete="current-password" required placeholder="github_pat_..."/></label>
       <button disabled={busy}>{busy?"확인 중":"로그인"}</button>
     </form>
-    <details><summary>토큰이 없다면</summary><ol>
+    <details><summary>토큰이 없다면: 초대받은 관리자</summary><ol>
+      <li>저장소 초대 메일을 먼저 수락합니다.</li>
+      <li><a href={invitedTokenPage} target="_blank" rel="noopener noreferrer">GitHub 토큰 만들기</a>를 엽니다. 이름과 권한(public_repo)이 미리 채워져 있습니다.</li>
+      <li>Expiration에서 만료일을 고르고 Generate token을 누릅니다.</li>
+      <li>나온 토큰을 위 칸에 붙여 넣습니다.</li>
+    </ol><p>이 토큰은 본인의 다른 공개 저장소도 수정할 수 있으니 특히 조심해서 보관해 주세요.</p></details>
+    <details><summary>토큰이 없다면: 저장소 주인(@{siteRepository.owner})</summary><ol>
       <li><a href={tokenPage} target="_blank" rel="noopener noreferrer">GitHub 토큰 만들기</a>를 엽니다. 이름과 권한이 미리 채워져 있습니다.</li>
       <li>Repository access에서 <b>Only select repositories</b>를 누르고 <b>{siteRepository.name}</b> 하나만 고릅니다.</li>
       <li>Permissions에 <b>Contents: Read and write</b>가 있는지 확인하고 Generate token을 누릅니다.</li>
-      <li>나온 토큰을 위 칸에 붙여 넣습니다. 브라우저의 비밀번호 저장을 쓰면 다음부터 자동으로 채워집니다.</li>
-    </ol><p>토큰은 비밀번호와 같으니 다른 사람에게 보내지 마세요. 이 탭을 닫으면 로그아웃됩니다. 저장소 주인이 아닌 관리자의 토큰 만드는 방법은 <a href={"https://github.com/"+siteRepository.owner+"/"+siteRepository.name+"#readme"} target="_blank" rel="noopener noreferrer">README</a>에 있습니다.</p></details>
+      <li>나온 토큰을 위 칸에 붙여 넣습니다.</li>
+    </ol></details>
+    <p className={styles.note}>토큰은 비밀번호와 같으니 다른 사람에게 보내지 마세요. 이 탭을 닫으면 로그아웃되며, 브라우저의 비밀번호 저장을 쓰면 다음부터 자동으로 채워집니다.</p>
   </section>;
 }
 

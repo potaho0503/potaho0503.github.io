@@ -11,22 +11,21 @@ const programLabels: Record<string, string> = {
   "Postdoctoral Researcher": "박사후연구원",
 };
 const civil = "건설환경공학과";
-type RosterEntry = {name: string; englishName?: string; role: string; year?: number; department?: string; photo?: string; employer?: string; graduationYear?: number; lastActiveYear?: number; outcome?: string; alumni?: boolean};
+type RosterEntry = {name: string; englishName?: string; email?: string; role: string; year?: number; department?: string; photo?: string; employer?: string; graduationYear?: number; graduationMonth?: number; startDate?: string; bachelorDate?: string; alumni?: boolean};
+const undergraduateEmails: Record<string, string> = {
+  "정근영":"jky006133@gachon.ac.kr", "신재인":"podongi0118@gmail.com", "박석훈":"shpark1712@gachon.ac.kr", "성민석":"sms2181@gachon.ac.kr",
+};
 const roster: RosterEntry[] = [
-  {name:"Jan",role:"박사후연구원"},
-  {name:"강준구",englishName:"Jungu Kang",role:"석사과정",year:2,photo:"/images/people/jungu-kang.webp"},
-  {name:"김현수",englishName:"Hyeonsu Kim",role:"석사과정",year:2,photo:"/images/people/hyeonsu-kim.png"},
-  {name:"홍승호",role:"학부연구생",year:4,photo:"/images/people/hong-seungho.png"},
+  {name:"Jan",email:"abdullahjan12373@gachon.ac.kr",role:"박사후연구원"},
+  {name:"강준구",englishName:"Jungu Kang",email:"heyjun333@gachon.ac.kr",role:"박사과정",startDate:"2027-03",photo:"/images/people/jungu-kang.webp"},
+  {name:"홍승호",email:"tmdgh0321@gachon.ac.kr",role:"석사과정",startDate:"2027-03",bachelorDate:"2027-02",photo:"/images/people/hong-seungho.png"},
   ...["정근영","신재인","박석훈","성민석","박은성"].map(name => ({
-    name, role:"학부연구생", year:3,
+    name, email:undergraduateEmails[name], role:"학부연구생", year:3,
     photo:name === "신재인" ? "/images/people/shin-jaein.png" : undefined,
-    department:name === "박은성" ? "소프트웨어학과" : civil,
+    department:name === "박은성" ? "인공지능학과" : civil,
   })),
+  {name:"김현수", englishName:"Hyeonsu Kim", graduationYear:2027, graduationMonth:2, role:"석사 졸업", department:"가천대학교 건설환경공학과", alumni:true, photo:"/images/people/hyeonsu-kim.png"},
   {name:"한기표", englishName:"Gipyo Han", employer:"대한이앤씨", graduationYear:2025, role:"학사·석사 졸업", department:"가천대학교 건설환경공학과", alumni:true, photo:"/images/people/kim-gipyo.png"},
-  {name:"김영진", englishName:"Yeongjin Kim", role:"", department:"", alumni:true, outcome:"연구실 활동 후 취업", lastActiveYear:2025},
-  {name:"김민겸", role:"", department:"", alumni:true, outcome:"연구실 활동 후 취업", lastActiveYear:2025},
-  {name:"신희민", role:"", department:"", alumni:true, outcome:"연구실 활동 후 취업", lastActiveYear:2026},
-  {name:"이삭", role:"학부연구생", department:"", alumni:true, outcome:"학부연구생 활동 후 취업", employer:"Raion Robotics"},
 ];
 
 function profileNames(name: string) {
@@ -44,7 +43,7 @@ function profile(entry: RosterEntry, person?: Person) {
     id:person?.id ?? entry.name, alumni, graduationYear:alumni ? entry.graduationYear ?? person?.graduation_year : undefined, role, academicRole:academicRoles[role] ?? role, education:person?.education?.trim(),
     department:entry.department ?? civil,
     year:!alumni && role === entry.role ? entry.year : undefined,
-    photo:entry.name === "강준구" ? entry.photo : person?.photo_url?.trim() || entry.photo, topic:person?.research_topic, email:person?.email, bio:person?.bio,
+    photo:entry.name === "강준구" ? entry.photo : person?.photo_url?.trim() || entry.photo, topic:person?.research_topic, email:person?.email?.trim() || entry.email, bio:person?.bio,
   };
 }
 

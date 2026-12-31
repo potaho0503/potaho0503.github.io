@@ -1,4 +1,7 @@
 {
+  "스마트 센싱 및 비파괴검사 연구실": "Smart Sensing and NDE Laboratory",
+  "비파괴검사, 로봇, 드론, AI": "Nondestructive testing, robots, drones, AI",
+  "저수지 위 교량에서 바닥판을 조사하는 현장, 드론 촬영": "Drone view of a deck survey on a bridge over a reservoir",
   "실교량 데이터 구축 및 분석": "Building and analysing datasets from in-service bridges",
   "교량 바닥판에서 얻은 비파괴검사 데이터를 측정 위치별로 정리하고, 서로 다른 검사 결과를 비교해 바닥판 내부 상태를 분석합니다.": "We organise nondestructive test data by location and compare results from different methods to assess the internal condition of bridge decks.",
   "바닥판의 손상도를 평가할 수 있도록 비파괴검사 측정값에 로봇의 위치를 연결하고, 지정된 경로를 따라 측정하는 절차를 개발할 계획입니다.": "We plan to link inspection readings to robot positions and develop a procedure for measuring along a specified route to assess deck damage.",

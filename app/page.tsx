@@ -7,7 +7,7 @@ import { getActivityAlbums } from "../lib/public-activity-albums";
 import { publicationAnchor } from "../lib/publication-anchor";
 import {authorIs,isAchievement,publications} from "../lib/publications";
 import { AlbumStrip } from "./components/album-strip";
-import { HeroSlideshow } from "./components/hero-slideshow";
+import { HomeHero } from "./components/home-hero";
 import { LabPhotoFeature } from "./components/lab-photo-feature";
 import { LabShortcuts } from "./components/lab-shortcuts";
 import { HomeScrollMotion, ResearchGallery, ResearchBulletin } from "./components/home-directory";
@@ -26,7 +26,7 @@ export default async function Home() {
   const activities=(category:"conferences"|"workshops")=>albums.filter(album=>album.category===category)
     .map(album=>({label:album.title,meta:album.date,href:"/news/"+album.id}));
   return <main className="home-page home-portal">
-    <section className="home-hero-region"><HeroSlideshow slides={site.slides}/></section>
+    <section className="home-hero-region"><HomeHero {...site.hero}/></section>
     <LabShortcuts/>
     <ResearchGallery areas={areas}/>
     <div className={styles.records}><div data-home-reveal className={`container-lab ${styles.lower}`}>
