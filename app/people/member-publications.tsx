@@ -1,6 +1,6 @@
 "use client";
 import Link from "next/link";
-import {authorIs,doiURL,publications,publicationStatuses} from "../../lib/publications";
+import {authorIs,doiURL,newestFirst,publications,publicationStatuses} from "../../lib/publications";
 import {usePublications} from "../research/use-publications";
 import {janProfile} from "./jan-profile";
 import styles from "./papers.module.css";
@@ -12,7 +12,7 @@ export function MemberPublications({name,english}:{name:string;english:boolean})
     .map(p=>({...p,byline:p.authors.join(" · ")}));
   const personal=jan?janProfile.papers.filter(row=>!records.some(p=>doiURL(p.doi)===doiURL(row[4])))
     .map(([year,title,byline,journal,doi])=>({year,title,byline,journal,doi,status:"published" as const})):[];
-  const papers=[...records,...personal].sort((a,b)=>(b.year??0)-(a.year??0));
+  const papers=[...records,...personal].sort(newestFirst);
   if(!papers.length)return null;
   return <details className={styles.list}>
     <summary>{english?"Journal articles":"학술지 논문"} <span>{papers.length}</span></summary>

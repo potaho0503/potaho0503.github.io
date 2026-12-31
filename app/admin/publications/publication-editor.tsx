@@ -1,63 +1,169 @@
 "use client";
-import {useState,type FormEvent} from "react";
-import {publications,publicationStatuses,readPublicationUpdates,mergePublications,type Publication,type PublicationStatus} from "../../../lib/publications";
-import {usePublications} from "../../research/use-publications";
+import {useEffect,useState,type FormEvent} from "react";
+import {mergePublications,publicationCatalog,publicationStatuses,readPublicationUpdates,type Publication,type PublicationEdits,type PublicationStatus} from "../../../lib/publications";
+import {loadUpdates,saveEdits,signIn,StoreError,type StoredUpdates} from "../../../lib/publication-store";
+import {siteRepository} from "../../../lib/site-repository";
 import styles from "./publication-editor.module.css";
 
+const sessionKey="lab-admin-token";
+const noEdits:PublicationEdits={changed:{},added:[],removed:[]};
+const editableStatuses:PublicationStatus[]=["accepted","published"];
+const statusName=(status:PublicationStatus)=>publicationStatuses[status][0];
+const splitAuthors=(value:string)=>value.split(/[;；\n]/).map(a=>a.trim()).filter(Boolean);
+const describe=(error:unknown)=>error instanceof Error?error.message:"입력 내용을 확인해 주세요.";
+const tokenPage="https://github.com/settings/personal-access-tokens/new?"+new URLSearchParams({name:"연구실 논문 관리",description:"연구실 홈페이지 논문 상태 수정",target_name:siteRepository.owner,expires_in:"366",contents:"write"});
+
+function remember(token:string|null) {
+  try {if(token)sessionStorage.setItem(sessionKey,token);else sessionStorage.removeItem(sessionKey);} catch {/* storage blocked: stay signed in for this page only */}
+}
+
+function SignIn({busy,onSubmit}:{busy:boolean;onSubmit:(token:string)=>void}) {
+  return <section className={styles.login}>
+    <h2>관리자 로그인</h2>
+    <p>홈페이지 저장소를 수정할 수 있는 GitHub 계정의 토큰으로 로그인합니다.</p>
+    <form onSubmit={e=>{e.preventDefault();onSubmit(String(new FormData(e.currentTarget).get("token")??"").trim());}}>
+      <input className={styles.account} name="username" autoComplete="username" defaultValue="연구실 논문 관리" readOnly tabIndex={-1} aria-hidden="true"/>
+      <label>GitHub 토큰<input type="password" name="token" autoComplete="current-password" required placeholder="github_pat_..."/></label>
+      <button disabled={busy}>{busy?"확인 중":"로그인"}</button>
+    </form>
+    <details><summary>토큰이 없다면</summary><ol>
+      <li><a href={tokenPage} target="_blank" rel="noopener noreferrer">GitHub 토큰 만들기</a>를 엽니다. 이름과 권한이 미리 채워져 있습니다.</li>
+      <li>Repository access에서 <b>Only select repositories</b>를 누르고 <b>{siteRepository.name}</b> 하나만 고릅니다.</li>
+      <li>Permissions에 <b>Contents: Read and write</b>가 있는지 확인하고 Generate token을 누릅니다.</li>
+      <li>나온 토큰을 위 칸에 붙여 넣습니다. 브라우저의 비밀번호 저장을 쓰면 다음부터 자동으로 채워집니다.</li>
+    </ol><p>토큰은 비밀번호와 같으니 다른 사람에게 보내지 마세요. 이 탭을 닫으면 로그아웃됩니다. 저장소 주인이 아닌 관리자의 토큰 만드는 방법은 <a href={"https://github.com/"+siteRepository.owner+"/"+siteRepository.name+"#readme"} target="_blank" rel="noopener noreferrer">README</a>에 있습니다.</p></details>
+  </section>;
+}
+
+function PaperFields({paper,onChange}:{paper:Publication;onChange:(patch:Partial<Publication>)=>void}) {
+  const number=(value:string)=>value===""?undefined:Number(value);
+  return <div className={styles.fields}>
+    <label className={styles.wide}>제목<input defaultValue={paper.title} maxLength={600} onChange={e=>onChange({title:e.target.value.trim()})}/></label>
+    <label className={styles.wide}>저자 · 세미콜론(;)으로 구분<input defaultValue={paper.authors.join("; ")} onChange={e=>onChange({authors:splitAuthors(e.target.value)})}/></label>
+    <label className={styles.wide}>학술지<input defaultValue={paper.journal} onChange={e=>onChange({journal:e.target.value.trim()})}/></label>
+    <label>연도<input type="number" min="1900" max="2200" defaultValue={paper.year??""} onChange={e=>onChange({year:number(e.target.value)??null})}/></label>
+    <label>월<input type="number" min="1" max="12" defaultValue={paper.month??""} onChange={e=>onChange({month:number(e.target.value)})}/></label>
+    <label className={styles.wide}>DOI<input defaultValue={paper.doi} placeholder="10.xxxx/논문번호" onChange={e=>onChange({doi:e.target.value.trim()})}/></label>
+  </div>;
+}
+
 export function PublicationEditor() {
-  const latest=usePublications(publications);
-  const [edits,setEdits]=useState<Record<string,Publication>>({});
-  const [error,setError]=useState("");
-  const [query,setQuery]=useState("");
-  const [prepared,setPrepared]=useState("");
-  const [notice,setNotice]=useState("");
-  const rows=mergePublications(latest,Object.values(edits));
-  function update(p:Publication,patch:Partial<Publication>){setEdits({...edits,[p.id]:{...p,...patch}});setError("");}
+  const [session,setSession]=useState<{token:string;login:string;stored:StoredUpdates}>();
+  const [edits,setEdits]=useState(noEdits);
+  const [version,setVersion]=useState(0);
+  const [query,setQuery]=useState(""),[filter,setFilter]=useState("");
+  const [busy,setBusy]=useState(false);
+  const [error,setError]=useState(""),[saved,setSaved]=useState("");
+
+  async function open(token:string) {
+    setBusy(true);setError("");
+    try {
+      const [login,stored]=await Promise.all([signIn(token),loadUpdates(token)]);
+      remember(token);setSession({token,login,stored});
+    } catch(e) {remember(null);setError(describe(e));}
+    setBusy(false);
+  }
+  useEffect(()=>{
+    let token:string|null=null;
+    try {token=sessionStorage.getItem(sessionKey);} catch {/* storage blocked */}
+    if(token)void open(token);
+  },[]);
+  const count=new Set([...Object.keys(edits.changed),...edits.added.map(p=>p.id),...edits.removed]).size;
+  useEffect(()=>{
+    if(!count)return;
+    const warn=(event:BeforeUnloadEvent)=>event.preventDefault();
+    window.addEventListener("beforeunload",warn);
+    return ()=>window.removeEventListener("beforeunload",warn);
+  },[count]);
+
+  if(!session)return <div className={"container-lab "+styles.editor}>{error&&<p role="alert" className={styles.error}>{error}</p>}<SignIn busy={busy} onSubmit={open}/></div>;
+
+  const {token,login,stored}=session;
+  const current=mergePublications(publicationCatalog,stored.records);
+  const catalogIds=new Set(publicationCatalog.map(p=>p.id));
+  const all=[...edits.added,...current];
+  const shown=all.filter(p=>(!filter||p.status===filter||edits.changed[p.id])&&(p.title+" "+p.authors.join(" ")).toLowerCase().includes(query.toLowerCase()));
+  const reset=()=>{setEdits(noEdits);setVersion(v=>v+1);};
+
+  function change(paper:Publication,patch:Partial<Publication>) {
+    setSaved("");setError("");
+    if(edits.added.some(p=>p.id===paper.id)) {setEdits({...edits,added:edits.added.map(p=>p.id===paper.id?{...p,...patch}:p)});return;}
+    const next:Partial<Publication>={...edits.changed[paper.id],...patch};
+    for(const key of Object.keys(next) as (keyof Publication)[]) if(JSON.stringify(next[key])===JSON.stringify(paper[key]))delete next[key];
+    const changed={...edits.changed};
+    if(Object.keys(next).length)changed[paper.id]=next;else delete changed[paper.id];
+    setEdits({...edits,changed});
+  }
+  function remove(paper:Publication) {
+    setSaved("");
+    const changed={...edits.changed};delete changed[paper.id];
+    if(edits.added.some(p=>p.id===paper.id))setEdits({...edits,added:edits.added.filter(p=>p.id!==paper.id)});
+    else if(edits.removed.includes(paper.id))setEdits({...edits,removed:edits.removed.filter(id=>id!==paper.id)});
+    else setEdits({...edits,changed,removed:[...edits.removed,paper.id]});
+  }
   function add(event:FormEvent<HTMLFormElement>) {
-    event.preventDefault();const form=event.currentTarget,data=new FormData(form);
-    const paper:Publication={id:"paper-"+crypto.randomUUID(),title:String(data.get("title")??"").trim(),authors:String(data.get("authors")??"").split(/[;；\n]/).map(a=>a.trim()).filter(Boolean),journal:String(data.get("journal")??"").trim(),year:Number(data.get("year")),status:String(data.get("status")) as PublicationStatus,doi:String(data.get("doi")??"").trim()};
-    try {readPublicationUpdates({records:[paper]});setEdits({...edits,[paper.id]:paper});form.reset();setError("");}
-    catch(e){setError(e instanceof Error?e.message:"입력 내용을 확인해 주세요.");}
+    event.preventDefault();const form=event.currentTarget,data=new FormData(form),text=(name:string)=>String(data.get(name)??"").trim();
+    const paper:Publication={id:"paper-"+crypto.randomUUID(),title:text("title"),authors:splitAuthors(text("authors")),journal:text("journal"),year:Number(text("year")),...(text("month")?{month:Number(text("month"))}:{}),status:text("status") as PublicationStatus,doi:text("doi")};
+    try {readPublicationUpdates({records:[paper]});setEdits({...edits,added:[paper,...edits.added]});form.reset();setError("");setSaved("");}
+    catch(e){setError(describe(e));}
+  }
+  function commitMessage() {
+    const lines=[
+      ...edits.added.map(p=>"논문 추가: "+p.title+" ("+statusName(p.status)+")"),
+      ...Object.entries(edits.changed).map(([id,patch])=>{const p=current.find(row=>row.id===id)!;return patch.status?"논문 상태 변경: "+p.title+" ("+statusName(p.status)+" → "+statusName(patch.status)+")":"논문 정보 수정: "+p.title;}),
+      ...edits.removed.map(id=>"논문 삭제: "+current.find(p=>p.id===id)!.title),
+    ];
+    return lines.length===1?lines[0]:"논문 "+lines.length+"편 수정\n\n"+lines.join("\n");
   }
   async function save() {
+    setBusy(true);setError("");setSaved("");
     try {
-      const records=rows.filter(p=>{
-        const seed=publications.find(base=>base.id===p.id);
-        return !seed || JSON.stringify(p)!==JSON.stringify(seed);
-      });
-      readPublicationUpdates({records});
-      const content=JSON.stringify({revision:1,records},null,2)+"\n";
-      setPrepared(content);
-      setNotice("GitHub 편집창에서 전체 선택 후 붙여넣고 Commit changes를 눌러 주세요. 자동 복사가 차단되면 아래 수정 내용을 직접 복사할 수 있습니다.");
-      window.open("https://github.com/potaho0503/potaho0503.github.io/edit/main/publication-updates.json","_blank","noopener,noreferrer");
-      try {await Promise.race([navigator.clipboard.writeText(content),new Promise<never>((_,reject)=>window.setTimeout(()=>reject(new Error("복사 권한 확인")),2000))]);setNotice("수정 내용을 복사했습니다. GitHub 편집창의 전체 내용을 붙여넣기로 바꾼 뒤 Commit changes를 눌러 저장해 주세요.");}
-      catch {setNotice("아래 수정 내용을 전체 선택해 복사한 뒤 GitHub 편집창에 붙여넣고 Commit changes를 눌러 주세요.");}
-    } catch(e){setError(e instanceof Error?e.message:"입력 내용을 확인해 주세요.");}
+      const result=await saveEdits(token,publicationCatalog,stored.records,edits,commitMessage());
+      setSession({token,login,stored:result.stored});
+      if(result.kind==="saved"){reset();setSaved(result.url);}
+      else setError("그 사이 다른 관리자가 같은 항목을 수정했습니다: "+result.titles.join(", ")+". 최신 상태를 불러왔으니 확인한 뒤 다시 저장하면 지금 입력한 내용으로 바뀝니다.");
+    } catch(e) {
+      if(e instanceof StoreError&&e.status===401){remember(null);}
+      setError(describe(e));
+    }
+    setBusy(false);
   }
+  function signOut() {
+    if(count&&!window.confirm("저장하지 않은 수정 내용이 사라집니다. 로그아웃할까요?"))return;
+    remember(null);setSession(undefined);reset();setSaved("");setError("");
+  }
+
   return <div className={"container-lab "+styles.editor}>
-    <p>논문 상태와 저자, DOI를 수정한 뒤 내용을 복사해 GitHub에 저장합니다. GitHub 편집창에서 전체 선택 후 붙여넣고 Commit changes를 누르면 홈페이지에 반영됩니다.</p>
-    <p className={styles.note}>저장은 저장소 수정 권한이 있는 GitHub 계정으로 진행합니다. DOI는 출판사 원문 연결에 사용됩니다.</p>
-    <div className={styles.toolbar}><label>논문 찾기<input type="search" value={query} onChange={e=>setQuery(e.target.value)} placeholder="제목 또는 저자"/></label>
-      <button onClick={save} type="button" disabled={!Object.keys(edits).length}>수정 내용 복사하고 GitHub 열기</button>
-      <span role="status">{Object.keys(edits).length}개 항목 수정 중</span>
+    <div className={styles.account_bar}><p>@{login} 계정으로 로그인했습니다.</p><button type="button" className={styles.plain} onClick={signOut}>로그아웃</button></div>
+    <p className={styles.note}>게재 승인 또는 게재 완료된 논문만 올립니다. 저장한 내용과 기록은 누구나 볼 수 있으니 투고나 심사 중인 논문은 입력하지 마세요.</p>
+    <div className={styles.toolbar}>
+      <label>논문 찾기<input type="search" value={query} onChange={e=>setQuery(e.target.value)} placeholder="제목 또는 저자"/></label>
+      <label>상태<select value={filter} onChange={e=>setFilter(e.target.value)}><option value="">전체 상태</option>{editableStatuses.map(key=><option key={key} value={key}>{statusName(key)}</option>)}</select></label>
+      <button onClick={save} type="button" disabled={busy||!count}>{busy?"저장 중":count?count+"편 저장":"저장"}</button>
     </div>
-    {error && <p role="alert">{error}</p>}
-    {prepared && <section aria-label="GitHub 저장 안내"><p role="status">{notice}</p><a href="https://github.com/potaho0503/potaho0503.github.io/edit/main/publication-updates.json" target="_blank" rel="noopener noreferrer">GitHub 편집창 열기</a><details><summary>복사할 수정 내용 보기</summary><textarea aria-label="복사할 논문 수정 내용" readOnly value={prepared} rows={10} onFocus={e=>e.currentTarget.select()}/></details></section>}
-    <div className={styles.records}>{rows.filter(p=>(p.title+" "+p.authors.join(" ")).toLowerCase().includes(query.toLowerCase())).map(p=><article key={p.id}>
-      <h2>{p.title}</h2><p>{p.year} · {p.journal}</p>
-      <label>진행 상태<select aria-label={p.title+" 진행 상태"} value={p.status} onChange={e=>update(p,{status:e.target.value as PublicationStatus})}>
-        {Object.entries(publicationStatuses).map(([key,label])=><option key={key} value={key}>{label[0]}</option>)}
-      </select></label>
-      <label>저자 · 세미콜론(;)으로 구분<input value={p.authors.join("; ")} onChange={e=>update(p,{authors:e.target.value.split(";").map(a=>a.trim()).filter(Boolean)})}/></label>
-      <label>DOI<input value={p.doi} onChange={e=>update(p,{doi:e.target.value})} placeholder="10.xxxx/논문번호"/></label>
-    </article>)}</div>
+    {error&&<p role="alert" className={styles.error}>{error}</p>}
+    {saved&&<p role="status" className={styles.saved}>저장했습니다. 홈페이지에는 2~3분 뒤에 반영됩니다. <a href={saved} target="_blank" rel="noopener noreferrer">저장 기록 보기</a></p>}
     <details className={styles.add}><summary>논문 추가</summary><form onSubmit={add}>
-      <label>제목<input name="title" required maxLength={600}/></label>
-      <label>저자 · 세미콜론(;)으로 구분<input name="authors" required/></label>
-      <label>학술지<input name="journal"/></label>
+      <label className={styles.wide}>제목<input name="title" required maxLength={600}/></label>
+      <label className={styles.wide}>저자 · 세미콜론(;)으로 구분<input name="authors" required/></label>
+      <label className={styles.wide}>학술지<input name="journal"/></label>
+      <label>진행 상태<select name="status" defaultValue="accepted">{editableStatuses.map(key=><option key={key} value={key}>{statusName(key)}</option>)}</select></label>
+      <label>DOI<input name="doi" placeholder="10.xxxx/논문번호"/></label>
       <label>연도<input type="number" name="year" required min="1900" max="2200" defaultValue={new Date().getFullYear()}/></label>
-      <label>진행 상태<select name="status" defaultValue="review">{Object.entries(publicationStatuses).map(([key,label])=><option key={key} value={key}>{label[0]}</option>)}</select></label>
-      <label>DOI<input name="doi"/></label><button>목록에 추가</button>
+      <label>월<input type="number" name="month" min="1" max="12"/></label>
+      <button>목록에 추가</button>
     </form></details>
+    <p className={styles.note}>{shown.length}편</p>
+    <div className={styles.records} key={version}>{shown.map(p=>{
+      const isNew=edits.added.some(row=>row.id===p.id),removed=edits.removed.includes(p.id),patch=edits.changed[p.id];
+      return <article key={p.id} data-changed={Boolean(isNew||removed||patch)}>
+        <div><h2>{p.title}</h2><p>{[p.year,p.journal].filter(Boolean).join(" · ")}{isNew?" · 새 논문":removed?" · 삭제 예정":patch?" · 수정됨":""}</p></div>
+        <label>진행 상태<select aria-label={p.title+" 진행 상태"} disabled={removed} value={patch?.status??p.status} onChange={e=>change(p,{status:e.target.value as PublicationStatus})}>
+          {(editableStatuses.includes(p.status)?editableStatuses:[p.status,...editableStatuses]).map(key=><option key={key} value={key}>{statusName(key)}</option>)}
+        </select></label>
+        {!removed&&<details><summary>논문 정보 수정</summary><PaperFields paper={p} onChange={value=>change(p,value)}/></details>}
+        {!catalogIds.has(p.id)&&<button type="button" className={styles.plain} onClick={()=>remove(p)}>{removed?"삭제 취소":"이 논문 삭제"}</button>}
+      </article>;
+    })}</div>
   </div>;
 }

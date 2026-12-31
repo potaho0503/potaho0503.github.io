@@ -27,7 +27,7 @@ export async function ResearchList({ category, heading }: { category: "paper" | 
     if (!failed) items = ((data ?? []) as ResearchOutput[]).filter(isPublishedResearchOutput);
   }
   if (papers) return <main>
-    <PageHeading title={heading} description={en ? "Browse publications by author, year and publication status." : "저자, 발표 연도와 진행 상태별로 논문을 확인할 수 있습니다."}/>
+    <PageHeading title={heading} description={en ? "Accepted and published papers, newest first." : "게재가 확정된 논문을 최신순으로 볼 수 있습니다."}/>
     <div className={"container-lab section-pad "+styles.archive}><PublicationCatalog initial={await getPublications()}/></div>
   </main>;
   const groups = new Map<number | null, ResearchOutput[]>();

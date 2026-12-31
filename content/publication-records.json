@@ -1,6 +1,7 @@
 [
   {
     "year": 2026,
+    "month": 1,
     "title": "Concrete crack reasoning: Explainable defect diagnosis incorporating generative Pretrained transformer 4 and multimodal nondestructive testing data",
     "journal": "AUTOMATION IN CONSTRUCTION",
     "id": "faculty-0",
@@ -18,6 +19,7 @@
   },
   {
     "year": 2026,
+    "month": 2,
     "title": "교량 바닥판 내부 열화상태 평가를 위한 다중 유형 비파괴검사 기법 적용",
     "journal": "콘크리트학회 논문집",
     "id": "faculty-1",
@@ -35,6 +37,7 @@
   },
   {
     "year": 2026,
+    "month": 8,
     "title": "멀티모달 비파괴검사 데이터의 의사결정 수준 융합을 통한 콘크리트 내부 열화 깊이 분류",
     "journal": "한국전산구조공학회논문집",
     "id": "faculty-2",
@@ -52,6 +55,7 @@
   },
   {
     "year": 2026,
+    "month": 4,
     "title": "딥러닝 기반 의미론적 분할을 통한 위상배열 초음파 검사 단면 영상에서의 콘크리트 내부 반사 패턴 식별",
     "journal": "비파괴검사학회지",
     "id": "faculty-3",
@@ -68,6 +72,7 @@
   },
   {
     "year": 2026,
+    "month": 4,
     "title": "기존 구조물의 안전성 평가를 위한 콘크리트 압축강도 평가방법 개선방안",
     "journal": "콘크리트학회 논문집",
     "id": "faculty-4",
@@ -85,6 +90,7 @@
   },
   {
     "year": 2025,
+    "month": 1,
     "title": "Soil moisture estimation in the unsaturated zone using surface wave measurements and hybrid modeling framework",
     "journal": "Measurement Science and Technology",
     "id": "faculty-5",
@@ -99,6 +105,7 @@
   },
   {
     "year": 2025,
+    "month": 3,
     "title": "Influence of moisture on the diffusion of ultrasound in concrete",
     "journal": "Ultrasonics",
     "id": "faculty-6",
@@ -115,6 +122,7 @@
   },
   {
     "year": 2025,
+    "month": 12,
     "title": "원전 격납건물 라이너 플레이트 배면 결함 감지 및 자동 분류를 위한 충격-응답 기법 개발",
     "journal": "한국구조물진단유지관리공학회 논문집",
     "id": "faculty-7",
@@ -133,6 +141,7 @@
   },
   {
     "year": 2024,
+    "month": 2,
     "title": "실시간 영상이미지 분석을 통한 아스팔트 콘크리트 포장의 노면 상태 인식 및 블랙아이스 예방시스템",
     "journal": "한국구조물진단유지관리공학회 논문집",
     "id": "faculty-8",
@@ -148,6 +157,7 @@
   },
   {
     "year": 2024,
+    "month": 6,
     "title": "Large-area Internal Imaging of Concrete Structures Using Ultrasonic Array Imaging and Compressed Sensing Techniques",
     "journal": "JOURNAL OF THE KOREAN SOCIETY FOR NONDESTRUCTIVE TESTING",
     "id": "faculty-9",
@@ -163,6 +173,7 @@
   },
   {
     "year": 2024,
+    "month": 8,
     "title": "Development of an Optimization-Based Budget Allocation Model for Seismic Strengthening Based on Seismic Risk Assessment",
     "journal": "BUILDINGS",
     "id": "faculty-10",
@@ -179,6 +190,7 @@
   },
   {
     "year": 2024,
+    "month": 10,
     "title": "항만 상치 콘크리트 품질 관리를 위한 비파괴 스캐닝 기법 비교 연구",
     "journal": "한국해안·해양공학회논문집",
     "id": "faculty-11",
@@ -193,6 +205,7 @@
   },
   {
     "year": 2023,
+    "month": 1,
     "title": "Uncertainty quantification in super-resolution guided wave array imaging using a variational Bayesian deep learning approach",
     "journal": "NDT & E INTERNATIONAL",
     "id": "faculty-12",
@@ -207,6 +220,7 @@
   },
   {
     "year": 2023,
+    "month": 9,
     "title": "Subsurface drainage pipe detection using an ensemble learning approach and aerial images",
     "journal": "Agricultural Water Management",
     "id": "faculty-13",
@@ -222,6 +236,7 @@
   },
   {
     "year": 2022,
+    "month": 4,
     "title": "Accelerated noncontact guided wave array imaging via sparse array data reconstruction",
     "journal": "Ultrasonics",
     "id": "faculty-14",
@@ -236,6 +251,7 @@
   },
   {
     "year": 2022,
+    "month": 10,
     "title": "Estimation of water-to-cement ratio in cementitious materials using electrochemical impedance spectroscopy and artificial neural networks",
     "journal": "Construction and Building Materials",
     "id": "faculty-15",
@@ -251,6 +267,7 @@
   },
   {
     "year": 2022,
+    "month": 9,
     "title": "Application of a Wireless and Contactless Ultrasonic System to Evaluate Optimal Sawcut Time for Concrete Pavements",
     "journal": "Sensors",
     "id": "faculty-16",
@@ -268,6 +285,7 @@
   },
   {
     "year": 2022,
+    "month": 8,
     "title": "굳지 않은 시멘트 페이스트의 물-시멘트비 예측을 위한 ANN을 활용한 EIS 기법 해석",
     "journal": "비파괴검사학회지",
     "id": "faculty-17",
@@ -283,6 +301,7 @@
   },
   {
     "year": 2022,
+    "month": 10,
     "title": "In situ detection and characterization of alkali-silica reaction damage in concrete using contactless ultrasonic wavefield imaging",
     "journal": "Cement & Concrete Composites",
     "id": "faculty-18",
@@ -298,6 +317,7 @@
   },
   {
     "year": 2021,
+    "month": 4,
     "title": "Detecting subsurface drainage pipes using a fully convolutional network with optical images",
     "journal": "AGRICULTURAL WATER MANAGEMENT",
     "id": "faculty-19",
@@ -313,6 +333,7 @@
   },
   {
     "year": 2021,
+    "month": 7,
     "title": "Noncontact super-resolution guided wave array imaging of subwavelength defects using a multiscale deep learning approach",
     "journal": "STRUCTURAL HEALTH MONITORING-AN INTERNATIONAL JOURNAL",
     "id": "faculty-20",
@@ -327,6 +348,7 @@
   },
   {
     "year": 2021,
+    "month": 1,
     "title": "Concrete Delamination Depth Estimation Using a Noncontact MEMS Ultrasonic Sensor Array and an Optimization Approach",
     "journal": "APPLIED SCIENCES-BASEL",
     "id": "faculty-21",
@@ -343,6 +365,7 @@
   },
   {
     "year": 2021,
+    "month": 1,
     "title": "Numerical Analysis of Ultrasonic Multiple Scattering for Fine Dust Number Density Estimation",
     "journal": "APPLIED SCIENCES-BASEL",
     "id": "faculty-22",
@@ -358,6 +381,7 @@
   },
   {
     "year": 2021,
+    "month": 1,
     "title": "Experimental Analysis of Ultrasonic Multiple Scattering Attenuation through the Air with Fine Dust",
     "journal": "APPLIED SCIENCES-BASEL",
     "id": "faculty-23",
@@ -373,6 +397,7 @@
   },
   {
     "year": 2020,
+    "month": 12,
     "title": "Super-resolution visualization of subwavelength defects via deep learning-enhanced ultrasonic beamforming: A proof-of-principle study",
     "journal": "NDT and E International",
     "id": "faculty-24",
@@ -387,6 +412,7 @@
   },
   {
     "year": 2020,
+    "month": 10,
     "title": "Development of an MEMS ultrasonic microphone array system and its application to compressed wavefield imaging of concrete",
     "journal": "SMART MATERIALS AND STRUCTURES",
     "id": "faculty-25",
@@ -402,6 +428,7 @@
   },
   {
     "year": 2019,
+    "month": 10,
     "title": "Extracting non-propagating oscillatory fields in concrete to detect distributed cracking",
     "journal": "Journal of the Acoustical Society of America",
     "id": "faculty-26",
@@ -416,6 +443,7 @@
   },
   {
     "year": 2019,
+    "month": 8,
     "title": "Contactless Ultrasonic Wavefield Imaging to Visualize Near-Surface Damage in Concrete Elements",
     "journal": "APPLIED SCIENCES-BASEL",
     "id": "faculty-27",
@@ -430,6 +458,7 @@
   },
   {
     "year": 2019,
+    "month": 6,
     "title": "Mapping subsurface tile drainage systems with thermal images",
     "journal": "Agricultural Water Management",
     "id": "faculty-28",
@@ -445,6 +474,7 @@
   },
   {
     "year": 2017,
+    "month": 10,
     "title": "Characterization of steel-concrete interface bonding conditions using attenuation characteristics of guided waves",
     "journal": "Cement and Concrete Composites",
     "id": "faculty-29",
@@ -459,6 +489,7 @@
   },
   {
     "year": 2017,
+    "month": 3,
     "title": "A contactless ultrasonic surface wave approach to characterize distributed cracking damage in concrete",
     "journal": "Ultrasonics",
     "id": "faculty-30",
