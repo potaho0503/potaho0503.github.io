@@ -17,7 +17,7 @@ const undergraduateEmails: Record<string, string> = {
 };
 const roster: RosterEntry[] = [
   {name:"Jan",email:"abdullahjan12373@gachon.ac.kr",role:"박사후연구원"},
-  {name:"강준구",englishName:"Jungu Kang",email:"heyjun333@gachon.ac.kr",role:"석사과정",year:2,photo:"/images/people/jungu-kang.webp"},
+  {name:"강준구",englishName:"Jungu Kang",email:"heyjun333@gachon.ac.kr",role:"박사과정",photo:"/images/people/jungu-kang.webp"},
   {name:"김현수",englishName:"Hyeonsu Kim",role:"석사과정",year:2,photo:"/images/people/hyeonsu-kim.png"},
   {name:"홍승호",email:"tmdgh0321@gachon.ac.kr",role:"학부연구생",year:4,photo:"/images/people/hong-seungho.png"},
   ...["정근영","신재인","박석훈","성민석","박은성"].map(name => ({
