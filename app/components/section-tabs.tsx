@@ -85,12 +85,26 @@ export function SectionTabs({ label, children, links = false, compact = false, a
       .map(link => ({link, section:document.getElementById(decodeURIComponent(link.hash.slice(1))), landing:0}));
     const touchLayout = followActiveOnTouch ? window.matchMedia("(max-width: 960px)") : null;
     let lastFollowed: HTMLAnchorElement | null = null;
+    let chosen: typeof pairs[number] | undefined;
     let frame = 0;
+    // Sections near the end of the page may be unable to scroll up to the bar. Over the last
+    // stretch of scrolling, lower the line they have to cross until the last one reaches it.
+    function endOffset(edge: number) {
+      const last = pairs.at(-1);
+      if (!last?.section) return 0;
+      const page = document.documentElement;
+      const range = page.scrollHeight - window.innerHeight;
+      const remaining = Math.max(0, range - window.scrollY);
+      const short = last.section.getBoundingClientRect().top - remaining - Math.max(edge, last.landing + 2);
+      if (short <= 0) return 0;
+      return Math.ceil(short) * Math.max(0, 1 - Math.max(0, remaining - 1) / Math.min(short, Math.max(1, range)));
+    }
     function sync() {
       frame = 0;
       const edge = root!.getBoundingClientRect().bottom + 24;
-      const visible = pairs.filter(({section, landing}) => section && section.getBoundingClientRect().top <= Math.max(edge, landing + 2));
-      const active = visible.at(-1) ?? pairs[0];
+      const offset = endOffset(edge);
+      const visible = pairs.filter(({section, landing}) => section && section.getBoundingClientRect().top <= Math.max(edge, landing + 2) + offset);
+      const active = chosen ?? visible.at(-1) ?? pairs[0];
       for (const pair of pairs) {
         if (pair === active) pair.link.setAttribute("aria-current", "location");
         else pair.link.removeAttribute("aria-current");
@@ -104,6 +118,18 @@ export function SectionTabs({ label, children, links = false, compact = false, a
       positionIndicator();
     }
     function schedule() { if (!frame) frame = requestAnimationFrame(sync); }
+    // A clicked section stays marked until the reader scrolls, even if the page ends before it reaches the bar.
+    function choose(event: Event) {
+      const link = (event.target as Element).closest("a");
+      chosen = pairs.find(pair => pair.link === link && pair.section);
+      schedule();
+    }
+    function followHash() {
+      chosen = pairs.find(pair => pair.section && pair.link.hash === window.location.hash);
+      schedule();
+    }
+    function release() { if (chosen) { chosen = undefined; schedule(); } }
+    const scrollInputs = ["wheel","touchmove","keydown","pointerdown"] as const;
     function measureLanding() {
       lastFollowed = null;
       const padding = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
@@ -116,8 +142,15 @@ export function SectionTabs({ label, children, links = false, compact = false, a
     resize.observe(root);
     measureLanding();
     window.addEventListener("scroll",schedule,{passive:true});
-    window.addEventListener("hashchange",schedule);
-    return () => {resize.disconnect();cancelAnimationFrame(frame);window.removeEventListener("scroll",schedule);window.removeEventListener("hashchange",schedule);};
+    window.addEventListener("hashchange",followHash);
+    root.addEventListener("click",choose);
+    for (const type of scrollInputs) window.addEventListener(type,release,{passive:true});
+    return () => {
+      resize.disconnect();cancelAnimationFrame(frame);
+      window.removeEventListener("scroll",schedule);window.removeEventListener("hashchange",followHash);
+      root.removeEventListener("click",choose);
+      for (const type of scrollInputs) window.removeEventListener(type,release);
+    };
   }, [anchors,children,followActiveOnTouch]);
 
   useLayoutEffect(() => {
