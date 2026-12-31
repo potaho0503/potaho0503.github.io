@@ -1,0 +1,22 @@
+/* Shorter than the screen, so the menu below shows that the page continues. */
+.hero {position:relative;isolation:isolate;overflow:hidden;height:clamp(480px,calc(100svh - 96px),1000px);background:#24352c;}
+.hero img {position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:left center;}
+/* Shade only the header and the water behind the sentence; the crew stays clear. */
+.hero::after {content:"";position:absolute;inset:0;background:
+  linear-gradient(180deg,#08120ecc 0,#08120e00 230px),
+  radial-gradient(ellipse 48% 62% at 12% 62%,#08160fcc 0,#08160f80 50%,#08160f00 100%);}
+.message {position:absolute;z-index:1;inset:auto 0 26%;}
+.message h1 {max-width:7.2em;color:#fff;font-size:clamp(40px,4.3vw,68px);font-weight:700;line-height:1.22;letter-spacing:-.045em;word-break:keep-all;text-wrap:balance;}
+.message h1:lang(en) {max-width:10em;font-size:clamp(32px,3.2vw,52px);letter-spacing:-.03em;}
+@media(max-aspect-ratio:4/5) {
+  .hero {height:clamp(480px,calc(100svh - 84px),1100px);}
+  .hero img {object-position:center;}
+  .hero::after {background:linear-gradient(180deg,#08120ecc 0,#08120e00 170px),linear-gradient(0deg,#08160fe6 0,#08160fb3 28%,#08160f00 58%);}
+  .message {bottom:36px;}
+  .message h1,.message h1:lang(en) {max-width:12em;font-size:clamp(30px,9.4vw,64px);}
+}
+@media(max-height:560px) {
+  .hero {height:max(320px,calc(100svh - 40px));}
+  .message {bottom:28px;}
+  .message h1,.message h1:lang(en) {max-width:11em;font-size:30px;}
+}

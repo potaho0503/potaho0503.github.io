@@ -99,8 +99,6 @@ h1{font-size:26pt}h2{font-size:20pt}h3{font-size:16pt}main{min-height:58vh}dl,dd
 .home-header:not(.is-scrolled):not(.menu-expanded) .header-utility{border-color:#ffffff20}
 .home-header:not(.is-scrolled):not(.menu-expanded) .header-utility nav,.home-header:not(.is-scrolled):not(.menu-expanded) .header-utility>.container-lab>span,.home-header:not(.is-scrolled):not(.menu-expanded) .site-brand > span{color:#ececec}
 .site-header.is-scrolled{box-shadow:0 2px 12px #182b3b0a}
-body:has(.home-portal .hero-gallery.is-volume) .home-header:not(.is-scrolled):not(.menu-expanded){background:#fff;color:var(--ink);border-bottom-color:#e2e7ec}
-body:has(.home-portal .hero-gallery.is-volume) .home-header:not(.is-scrolled):not(.menu-expanded) .header-utility nav,body:has(.home-portal .hero-gallery.is-volume) .home-header:not(.is-scrolled):not(.menu-expanded) .header-utility>.container-lab>span,body:has(.home-portal .hero-gallery.is-volume) .home-header:not(.is-scrolled):not(.menu-expanded) .site-brand > span{color:var(--muted)}
 .home-portal{margin-top:calc(-1 * var(--header-height))}
 .home-hero-region{position:relative;background:#292929}
 .hero-gallery{position:relative;margin:0;min-width:0;color:#fff;background:#292929}

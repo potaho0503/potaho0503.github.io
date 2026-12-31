@@ -42,53 +42,12 @@
       "description": "로봇의 이동 경로와 측정 위치를 기록하고, 동일 지점에서 반복 취득한 검사 결과를 비교합니다."
     }
   ],
-  "slides": [
-    {
-      "id": "chameleon-field",
-      "image": "/images/research/chameleon-field.webp",
-      "caption": "비파괴검사(NDT) 장비를 탑재한 로봇의 계측 자동화",
-      "description": "카멜레온이 ‘ㄹ’자 경로를 따라 주행합니다. 센서 측정값과 로봇의 위치를 함께 기록하는 방법을 연구합니다.",
-      "alt": "센서를 탑재한 카멜레온 이동 로봇",
-      "position": "center",
-      "layout": "image"
-    },
-    {
-      "id": "survey-0721-bridge-deck",
-      "image": "/images/research/survey-0721-deck-aerial.webp",
-      "caption": "구조물 유지관리 자동화",
-      "description": "드론과 로봇으로 교량을 계측하고, 멀티모달 AI로 비파괴검사 데이터를 함께 해석합니다.",
-      "alt": "교량 바닥판에 표시한 측정 격자와 지점 번호를 위에서 본 모습",
-      "position": "center",
-      "layout": "image"
-    },
-    {
-      "id": "survey-2025-a-deck-model",
-      "image": "/images/research/bridge-surface.webp",
-      "caption": "드론을 이용한 교량 3D 모델링",
-      "description": "교량 3D 모델에 비파괴검사 영상을 겹쳐 결함 위치를 표시하고, 위치별 검사 결과를 데이터베이스로 관리하는 방법을 연구합니다.",
-      "alt": "드론 항공사진으로 재구성한 교량과 주변 지형",
-      "position": "center",
-      "layout": "image"
-    },
-    {
-      "id": "survey-0721-ndt-grid",
-      "image": "/images/research/deck-survey-crew.webp",
-      "caption": "교량 바닥판 현장 계측",
-      "description": "연구진이 바닥판의 측정 지점마다 장비를 옮겨 비파괴검사 데이터를 수집합니다.",
-      "alt": "교량 바닥판에서 비파괴검사를 수행하는 현장 연구진",
-      "position": "center",
-      "layout": "image"
-    },
-    {
-      "id": "survey-panorama-survey-panorama",
-      "image": "/images/research/survey-panorama-survey-panorama.webp",
-      "caption": "실교량 데이터 구축 및 분석",
-      "description": "교량 바닥판에서 얻은 비파괴검사 데이터를 측정 위치별로 정리하고, 서로 다른 검사 결과를 비교해 바닥판 내부 상태를 분석합니다.",
-      "alt": "드론에서 본 OO교와 교면 조사 구간",
-      "position": "center",
-      "layout": "image"
-    }
-  ],
+  "hero": {
+    "title": "드론과 로봇으로 교량\u00a0속 손상을 찾습니다",
+    "image": "/images/research/survey-panorama-survey-panorama.webp",
+    "portraitImage": "/images/research/highlights/reservoir-portrait.webp",
+    "alt": "저수지 위 교량에서 바닥판을 조사하는 현장, 드론 촬영"
+  },
   "areas": [
     {
       "id": "ndt",
