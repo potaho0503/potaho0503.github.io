@@ -1,11 +1,13 @@
 import Link from "next/link";
-import {authorKey,doiURL,publicationStatuses,type Publication} from "../../lib/publications";
+import {authorKey,doiURL,type Publication} from "../../lib/publications";
+import {publicationLabel} from "../../lib/publication-label";
 import styles from "./publication-catalog.module.css";
 
 export function PublicationDetails({paper,english=false}:{paper:Publication;english?:boolean}) {
   const url=doiURL(paper.doi);
+  const label=publicationLabel(paper.status,english);
   return <div className={styles.metadata}>
-    <span className={styles.status} data-status={paper.status}>{publicationStatuses[paper.status][english?1:0]}</span>
+    {label && <span className={styles.status} data-status={paper.status}>{label}</span>}
     {paper.authors.length>0 && <p className={styles.authors}>{paper.authors.map((author,i)=><span key={author+"-"+i}>
       {i>0 && ", "}<Link href={"/research/publications?author="+encodeURIComponent(authorKey(author))}>{author}</Link>
     </span>)}</p>}

@@ -7,9 +7,9 @@ import { useOnScreen } from "./use-visible-playback";
 import styles from "./home-directory.module.css";
 
 const scenes = [
-  {src:"/images/activities/gs9000-deck-pass.webp", ko:"GS9000으로 교량 바닥판 계측", en:"Bridge deck survey with the GS9000", position:"50% 64%"},
-  {src:"/images/research/chameleon-field.webp", ko:"이동 로봇 카멜레온의 주행 시험", en:"Field testing the Chameleon mobile robot", position:"center"},
-  {src:"/images/research/survey-0721-deck-aerial.webp", ko:"드론으로 본 OO교 조사 구간", en:"A drone’s view of the bridge survey area", position:"center"},
+  {src:"/images/activities/bundang-concrete-survey-2.webp", ko:"콘크리트 부재 단면 조사", en:"Examining a concrete section", position:"center 60%"},
+  {src:"/images/activities/survey-0622-deck.webp", ko:"교면 위의 조사 로봇", en:"Survey robot on the bridge deck", position:"center 85%"},
+  {src:"/images/research/survey-0721-deck-survey.webp", ko:"드론으로 본 OO교 조사 구간", en:"A drone’s view of the bridge survey area", position:"center"},
   {src:"/images/activities/workshop-lecture-hall.webp", ko:"스마트 구조재료 워크숍 연구 발표", en:"Presenting at the Smart Structural Materials Workshop", position:"center"},
 ];
 

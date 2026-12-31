@@ -79,7 +79,7 @@
       "title": "드론 기반 교량 조사",
       "english": "Drone-Based Bridge Surveys",
       "description": "드론 항공사진으로 교량 3D 모델을 만들고 라이다(LiDAR)로 교량 형상을 스캔합니다. 드론에 탑재한 열화상 카메라로 교량 표면을 빠르게 훑고, 온도 차이를 바탕으로 정밀검사할 결함 의심부를 선별합니다.",
-      "image": "/images/activities/bridge-aerial-overview.webp",
+      "image": "/images/research/drone-deck-survey.webp",
       "topics": [
         "항공사진 기반 교량 3D 모델링",
         "라이다 형상 계측",

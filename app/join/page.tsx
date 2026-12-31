@@ -14,7 +14,7 @@ const copy = {
     heading: "학부연구생 · 석사·박사과정",
     introduction: "드론과 로봇, 비파괴검사와 AI로 교량의 손상을 살피는 연구를 함께합니다.",
     contact: "먼저 송호민 교수님께 이메일을 드린 후, 면담 일정을 조율해 주세요.",
-    caption: "OO교 일대 드론 촬영",
+    caption: "콘크리트 부재 현장 조사",
     faq: "자주 묻는 질문",
     questions: [
       {
@@ -38,7 +38,7 @@ const copy = {
     heading: "Undergraduate, M.S. and Ph.D. research",
     introduction: "We use drones, robots, nondestructive testing and AI to study damage in bridges.",
     contact: "To arrange a meeting, please email Professor Homin Song.",
-    caption: "A drone view of the bridge and its surroundings",
+    caption: "On-site concrete inspection",
     faq: "Frequently asked questions",
     questions: [
       {question:"What could I work on if I study something other than civil and environmental engineering?", answer:"If you enjoy mechanics or robotics, you could work on robot navigation or sensor mounts. Electronics and signal processing are useful for interpreting ultrasound and radar measurements. Programming and statistics come into play when we combine sensor data to classify concrete damage. Tell us about a course or project you enjoyed when we meet.", link:"Research areas", href:"/research"},
@@ -77,7 +77,7 @@ export default async function JoinPage() {
           </div>
         </div>
         <figure>
-          <img src="/images/activities/bridge-aerial-overview.webp" alt={content.caption}/>
+          <img src="/images/activities/bundang-concrete-survey-1.webp" alt={content.caption}/>
           <figcaption>{content.caption}</figcaption>
         </figure>
       </section>

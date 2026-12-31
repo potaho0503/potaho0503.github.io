@@ -459,13 +459,13 @@ body:has(.lab-contact) > #main-content {flex:1;}
   letter-spacing:-.025em;line-height:1.35;word-break:keep-all;
 }
 .site-header .site-brand .lab-wordmark {
-  color:inherit;font-size:clamp(28px,2.25vw,34px);font-weight:710;letter-spacing:-.05em;
+  color:inherit;font-size:clamp(26px,1.8vw,30px);font-weight:710;letter-spacing:-.05em;
   line-height:1.06;white-space:normal;
 }
 .lab-wordmark b,.lab-wordmark > span {display:inline-block;white-space:nowrap;}
 .lab-wordmark b {font-weight:820;}
 @media(min-width:900px){.site-header .site-brand {flex:none;}}
-@media(max-width:1199px){.site-header .site-brand .lab-wordmark {font-size:clamp(23px,2.45vw,28px);}}
+@media(max-width:1199px){.site-header .site-brand .lab-wordmark {font-size:clamp(22px,2.2vw,26px);}}
 @media(max-width:699px){.site-header .site-brand .lab-wordmark {font-size:clamp(20px,5.6vw,28px);}}
 @media(max-width:359px){.site-header .site-brand .lab-wordmark {font-size:18px;}}
 

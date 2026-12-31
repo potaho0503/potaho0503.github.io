@@ -3,6 +3,7 @@ import Link from "next/link";
 import {authorIs,doiURL,publications,publicationStatuses} from "../../lib/publications";
 import {usePublications} from "../research/use-publications";
 import {janProfile} from "./jan-profile";
+import {publicationLabel} from "../../lib/publication-label";
 import styles from "./papers.module.css";
 
 export function MemberPublications({name,english}:{name:string;english:boolean}) {
@@ -20,7 +21,7 @@ export function MemberPublications({name,english}:{name:string;english:boolean})
     <ul>{papers.map(p=>{
       const url=doiURL(p.doi);
       return <li key={p.doi||p.title}>
-        <small>{p.year} · {publicationStatuses[p.status][english?1:0]}</small>
+        <small>{[p.year,publicationLabel(p.status,english)].filter(Boolean).join(" · ")}</small>
         <h4>{url?<a href={url} target="_blank" rel="noopener noreferrer">{p.title} ↗</a>:p.title}</h4>
         <p>{p.byline}</p><p><i>{p.journal}</i></p>
       </li>;

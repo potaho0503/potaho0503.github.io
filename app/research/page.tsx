@@ -8,7 +8,7 @@ import { SectionTabs } from "../components/section-tabs";
 const photos: Record<string, [string, string]> = {
   "/images/research/ndt-field-instruments.webp": ["콘크리트 표면의 탐촉자, 교면에서 미는 계측 장비, 측정 위치를 표시한 콘크리트", "A probe on concrete, a pushcart survey instrument on a bridge deck and marked measurement positions"],
   "/images/research/chameleon-field.webp": ["포장면에서 주행 시험 중인 카멜레온 이동 로봇", "The Chameleon mobile robot during a driving test on pavement"],
-  "/images/activities/bridge-aerial-overview.webp": ["물길을 가로지르는 교량과 양쪽 진입로", "A bridge crossing water and the approach roads on both banks"],
+  "/images/research/drone-deck-survey.webp": ["드론으로 내려다본 교량 바닥판과 조사 중인 연구진", "A drone view of a bridge deck with the survey team at work"],
   "/images/research/ai-inspection.webp": ["여러 색의 층으로 표현한 입체 영상 예시", "An illustrative volume rendered in layers of colour"],
 };
 

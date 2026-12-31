@@ -35,12 +35,12 @@ export default async function Home() {
       <ResearchBulletin projects={projects} papers={papers} conferences={activities("conferences")} workshops={activities("workshops")}/>
     </div></div>
     {surveys.length>0 && <section className={styles.archive} aria-labelledby="field-albums-heading"><div className="container-lab">
-      <AlbumStrip gentleAutoplay albums={surveys} english={t.language==="en"} heading={t.language==="en"?"Field Surveys":"현장조사"}
+      <AlbumStrip albums={surveys} english={t.language==="en"} heading={t.language==="en"?"Field Surveys":"현장조사"}
         headingId="field-albums-heading" railId="field-albums"/>
     </div></section>}
     <section id="join-guide" className={styles.join}><div className="container-lab" data-home-reveal>
       <div><h2>{t("지원 안내")}</h2><p>{t.language==="en" ? "Undergraduate research · Master’s and doctoral study" : "학부연구생 · 석사과정 · 박사과정"}</p></div>
-      <Link href="/join">{t.language==="en"?"Welcome":"환영합니다"} <ArrowRight size={17}/></Link>
+      <Link href="/join">{t.language==="en"?"How to apply":"지원 방법 보기"} <ArrowRight size={17}/></Link>
     </div></section>
     <HomeScrollMotion/>
   </main>;

@@ -4,7 +4,7 @@ import { useOnScreen } from "./use-visible-playback";
 import { SectionTabs } from "./section-tabs";
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState, type CSSProperties } from "react";
-import { ChevronLeft, ChevronRight, Pause, Play } from "lucide-react";
+import { ChevronLeft, ChevronRight } from "lucide-react";
 import type { SiteContent } from "../../lib/site-types";
 import { useTranslator } from "./language-context";
 import styles from "./home-directory.module.css";
@@ -17,16 +17,13 @@ const mobileAreaNames:Record<string,[string,string]> = {
 };
 
 const openPanelWeight = 2.6;
-const rotationIntervalMs = 8500;
-const rotationKey = "lab-research-area-rotation";
 
 export function ResearchGallery({areas}:{areas:Area[]}) {
   const t=useTranslator();
   const [selected,setSelected]=useState(0);
   const gallery=useRef<HTMLDivElement>(null);
   const [hovered,setHovered]=useState(false);
-  const [cycling,setCycling]=useState(true);
-  const [touching,setTouching]=useState(false);
+  const [focused,setFocused]=useState(false);
   const selectArea=useCallback((index:number)=>{
     const rail=gallery.current;
     const card=rail?.children[index] as HTMLElement | undefined;
@@ -56,29 +53,6 @@ export function ResearchGallery({areas}:{areas:Area[]}) {
     resize.observe(rail);
     return ()=>resize.disconnect();
   },[]);
-  function toggleRotation(){
-    const enabled=!cycling;
-    setCycling(enabled);
-    try {localStorage.setItem(rotationKey,enabled?"play":"pause");} catch { /* Use this session's choice. */ }
-  }
-  const [onscreen,setOnscreen]=useState(false),[focused,setFocused]=useState(false);
-  useEffect(()=>{
-    const el=gallery.current;if(!el)return;
-    try {
-      const saved=localStorage.getItem(rotationKey);
-      setCycling(saved ? saved==="play" : !matchMedia("(prefers-reduced-motion: reduce)").matches);
-    } catch { /* Automatic rotation is the default on a first visit. */ }
-    let visible=false;
-    const update=()=>setOnscreen(visible && !document.hidden);
-    const observer=new IntersectionObserver(([e])=>{visible=e.isIntersecting;update();});
-    observer.observe(el);document.addEventListener("visibilitychange",update);
-    return ()=>{observer.disconnect();document.removeEventListener("visibilitychange",update);};
-  },[]);
-  useEffect(()=>{
-    if(!onscreen || !cycling || focused || hovered || touching || areas.length<2)return;
-    const timer=setTimeout(()=>selectArea((selected+1)%areas.length),rotationIntervalMs);
-    return ()=>clearTimeout(timer);
-  },[onscreen,cycling,focused,hovered,touching,selected,areas.length,selectArea]);
   if (!areas.length) return null;
   const trackStyle = {
     "--panel-tracks": areas.map((_,i) => `minmax(0, ${i === selected ? openPanelWeight : 1}fr)`).join(" "),
@@ -91,9 +65,6 @@ export function ResearchGallery({areas}:{areas:Area[]}) {
     <div className="container-lab" data-home-reveal><header className={styles.heading}><h2 id="field-heading">{t("연구 분야")}</h2>
       <div className={styles.stripTools}>
         <Link href="/research" className={styles.stripView}>{t("전체 보기")}</Link>
-        {areas.length>1 && <button type="button" aria-controls="research-cards"
-          aria-label={cycling ? (t.language==="en"?"Pause research area rotation":"연구 분야 자동 전환 일시정지") : (t.language==="en"?"Play research area rotation":"연구 분야 자동 전환 재생")}
-          onClick={toggleRotation}>{cycling?<Pause/>:<Play/>}</button>}
       </div></header>
       <div className={styles.mobileAreas}>
         <SectionTabs label={t("연구 분야")}>{areas.map((area,i)=>
@@ -101,7 +72,7 @@ export function ResearchGallery({areas}:{areas:Area[]}) {
             onClick={()=>selectArea(i)}>{mobileAreaNames[area.id]?.[t.language==="en"?1:0] ?? area.title}</button>)}</SectionTabs>
       </div>
       <div id="research-cards" ref={gallery} className={styles.gallery} style={trackStyle} data-interacting={hovered || focused}
-        onScroll={syncScroll} onTouchStart={()=>setTouching(true)} onTouchEnd={()=>setTouching(false)} onTouchCancel={()=>setTouching(false)}
+        onScroll={syncScroll}
         onPointerLeave={()=>setHovered(false)}
         onFocusCapture={e=>setFocused(e.target.matches(":focus-visible"))} onBlurCapture={e=>{if(!e.currentTarget.contains(e.relatedTarget as Node))setFocused(false);}}>{areas.map((area,i)=>{
         const active=selected===i;
@@ -114,7 +85,7 @@ export function ResearchGallery({areas}:{areas:Area[]}) {
             if(!active)setSelected(i);
           }}>
           {area.image === "/images/research/ndt-field-instruments.webp" ? <div className={styles.instrumentPhotos} aria-hidden="true">
-            {["/images/research/impact-echo-deck.webp", "/images/activities/gs9000-deck-pass.webp", "/images/research/pd8000-paired-measurement.webp"].map(src => <img key={src} src={src} alt="" loading="lazy" decoding="async"/>)}
+            {["/images/research/impact-echo-deck.webp", "/images/activities/yesan-demonstration-2.webp", "/images/research/pd8000-paired-measurement.webp"].map(src => <img key={src} src={src} alt="" loading="lazy" decoding="async"/>)}
           </div> : <img src={area.image} alt="" loading="lazy" decoding="async"/>}
           <h3><button type="button" aria-expanded={active} aria-controls={"field-"+area.id}
             onFocus={e=>{if(e.target.matches(":focus-visible"))selectArea(i);}} onClick={()=>selectArea(i)}>
