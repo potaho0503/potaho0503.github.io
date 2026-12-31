@@ -17,8 +17,8 @@ type DirectoryProps = {
 function monthLabel(date: string, english: boolean) {
   const [year, month] = date.split("-").map(Number);
   return english
-    ? new Date(Date.UTC(year, month - 1)).toLocaleDateString("en-US", {year:"numeric", month:"long", timeZone:"UTC"})
-    : `${year}년 ${month}월`;
+    ? new Date(Date.UTC(year, month - 1)).toLocaleDateString("en-US", {year:"numeric", month:"short", timeZone:"UTC"})
+    : `${year}.${String(month).padStart(2, "0")}`;
 }
 
 export function MemberDirectory({members, label, t, grouped = false}: DirectoryProps) {
@@ -44,9 +44,9 @@ export function MemberDirectory({members, label, t, grouped = false}: DirectoryP
             {secondName && <span lang={english ? "ko" : "en"}>{secondName}</span>}
           </Name>
           {(role || year) && <p className={styles.role}>{[role, year].filter(Boolean).join(" · ")}</p>}
-          {member.startDate && <p className={styles.role}>{english ? `Starts ${monthLabel(member.startDate, true)}` : `${monthLabel(member.startDate, false)} 시작`}</p>}
+          {member.startDate && <p className={styles.role}>{english ? member.academicRole : member.role} · {monthLabel(member.startDate, english)} –</p>}
           {member.department && <p>{t(member.department)}</p>}
-          {member.bachelorDate && <p>{english ? `B.S., ${monthLabel(member.bachelorDate, true)}` : `${monthLabel(member.bachelorDate, false)} 학부 졸업`}</p>}
+          {member.bachelorDate && <p>{english ? "B.S." : "학부 졸업"} · {monthLabel(member.bachelorDate, english)}</p>}
           {member.employer && <p>{t("현재 소속")} · {t(member.employer)}</p>}
           {member.graduationYear && <p>{english
             ? `Class of ${member.graduationMonth ? monthLabel(`${member.graduationYear}-${member.graduationMonth}`, true) : member.graduationYear}`
