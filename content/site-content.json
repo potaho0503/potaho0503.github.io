@@ -43,7 +43,8 @@
     }
   ],
   "hero": {
-    "title": "드론과 로봇으로 교량\u00a0속 손상을 찾습니다",
+    "title": "스마트 센싱 및 비파괴검사 연구실",
+    "fields": "비파괴검사, 로봇, 드론, AI",
     "image": "/images/research/survey-panorama-survey-panorama.webp",
     "portraitImage": "/images/research/highlights/reservoir-portrait.webp",
     "alt": "저수지 위 교량에서 바닥판을 조사하는 현장, 드론 촬영"
