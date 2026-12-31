@@ -1,7 +1,7 @@
 .directory {
   max-width:1160px;
 }
-.academicYear {
+.currentYear {
   margin:0 0 12px;
   color:var(--muted);
   font-size:11pt;
