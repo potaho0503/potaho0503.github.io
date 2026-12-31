@@ -44,6 +44,15 @@
   ],
   "slides": [
     {
+      "id": "chameleon-field",
+      "image": "/images/research/chameleon-field.webp",
+      "caption": "비파괴검사(NDT) 장비를 탑재한 로봇의 계측 자동화",
+      "description": "카멜레온이 ‘ㄹ’자 경로를 따라 주행합니다. 센서 측정값과 로봇의 위치를 함께 기록하는 방법을 연구합니다.",
+      "alt": "센서를 탑재한 카멜레온 이동 로봇",
+      "position": "center",
+      "layout": "image"
+    },
+    {
       "id": "survey-0721-bridge-deck",
       "image": "/images/research/survey-0721-deck-aerial.webp",
       "caption": "구조물 유지관리 자동화",
@@ -58,15 +67,6 @@
       "caption": "드론을 이용한 교량 3D 모델링",
       "description": "교량 3D 모델에 비파괴검사 영상을 겹쳐 결함 위치를 표시하고, 위치별 검사 결과를 데이터베이스로 관리하는 방법을 연구합니다.",
       "alt": "드론 항공사진으로 재구성한 교량과 주변 지형",
-      "position": "center",
-      "layout": "image"
-    },
-    {
-      "id": "chameleon-field",
-      "image": "/images/research/chameleon-field.webp",
-      "caption": "비파괴검사(NDT) 장비를 탑재한 로봇의 계측 자동화",
-      "description": "카멜레온이 ‘ㄹ’자 경로를 따라 주행합니다. 센서 측정값과 로봇의 위치를 함께 기록하는 방법을 연구합니다.",
-      "alt": "센서를 탑재한 카멜레온 이동 로봇",
       "position": "center",
       "layout": "image"
     },

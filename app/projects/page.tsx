@@ -16,5 +16,5 @@ export default async function ProjectsPage(){
   const site=await getPublicSiteContent();
   return <main><SectionBanner wide title="연구과제" image="/images/research/survey-panorama-survey-panorama.webp" credit={{
     ko:"OO교 · 드론 현장조사",en:"Bridge deck · Drone survey"
-  }}/><div className="container-lab"><Suspense><StaticCatalog projects={site.projects}/></Suspense></div></main>;
+  }}/><div className="container-lab"><Suspense fallback={<ProjectCatalog projects={site.projects} initialSector="all"/>}><StaticCatalog projects={site.projects}/></Suspense></div></main>;
 }

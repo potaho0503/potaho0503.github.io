@@ -40,7 +40,7 @@ export default async function NewsPage() {
   return <main>
     <PageHeading title={t("뉴스")} image="/images/activities/workshop-session.webp" position="center 45%"/>
     <section className={`container-lab section-pad ${styles.index}`}>
-      <Suspense><StaticCatalog items={items} legacyError={older.error}/></Suspense>
+      <Suspense fallback={<NewsFeed items={items} initialCategory="conferences" legacyError={older.error}/>}><StaticCatalog items={items} legacyError={older.error}/></Suspense>
     </section>
   </main>;
 }

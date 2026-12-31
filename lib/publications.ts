@@ -16,13 +16,26 @@ export const authorAliases: Record<string,string[]> = {
   "강준구":["강준구","Jungu Kang","Kang Jungu","Jungoo Kang","Kang Jungoo"],
   "김현수":["김현수","Hyeonsu Kim","Kim Hyeonsu"],
   "한기표":["한기표","Gi-Pyo Han","Gipyo Han","Han Gi Pyo"],
+  "최하진":["최하진","Hajin Choi"],
+  "박주혜":["박주혜","Joohye Park"],
+  // The 2024 JKSNT paper lists 민지영 (KICT); its record here spells the name "Jiyong".
+  "민지영":["민지영","Jiyoung Min","Jiyong Min"],
+  "John S. Popovics":["John S. Popovics"],
+  "Dong Kook Woo":["Dong Kook Woo"],
+  "Hoon Sohn":["Hoon Sohn","H. Sohn"],
+  "Hyung Jin Lim":["Hyung Jin Lim","H.J. Lim"],
 };
-const normal = (name:string) => name.normalize("NFKC").toLowerCase().replace(/[\s.,'-]+/g,"");
+// Records keep each name as published; "Last, First" is only reordered for matching and the filter.
+const givenFirst = (name:string) => name.trim().replace(/^([^,]+),\s*(.+)$/,"$2 $1");
+const normal = (name:string) => givenFirst(name).normalize("NFKC").toLowerCase().replace(/[\s.,'-]+/g,"");
 export function authorIs(author:string,name:string) {
   return (authorAliases[name] ?? [name]).some(alias=>normal(alias)===normal(author));
 }
 export function authorKey(author:string) {
-  return Object.keys(authorAliases).find(name=>authorIs(author,name)) ?? author;
+  return Object.keys(authorAliases).find(name=>authorIs(author,name)) ?? givenFirst(author);
+}
+export function authorLabel(key:string,english:boolean) {
+  return english && /[가-힣]/.test(key) ? authorAliases[key]?.[1] ?? key : key;
 }
 export function doiURL(value:string) {
   const doi=value.trim().replace(/^https?:\/\/(?:dx\.)?doi\.org\//i,"");

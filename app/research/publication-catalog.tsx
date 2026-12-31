@@ -1,6 +1,6 @@
 "use client";
 import {useEffect,useState} from "react";
-import {authorIs,authorKey,publicationStatuses,type Publication,type PublicationStatus} from "../../lib/publications";
+import {authorIs,authorKey,authorLabel,publicationStatuses,type Publication,type PublicationStatus} from "../../lib/publications";
 import {SectionTabs} from "../components/section-tabs";
 import {useTranslator} from "../components/language-context";
 import {PublicationDetails} from "./publication-details";
@@ -12,7 +12,7 @@ export function PublicationCatalog({initial}:{initial:Publication[]}) {
   const papers=usePublications(initial);
   const [author,setAuthor]=useState(""),[status,setStatus]=useState("");
   useEffect(()=>{
-    const follow=()=>{const q=new URLSearchParams(location.search);setAuthor(q.get("author")??"");setStatus(q.get("status")??"");};
+    const follow=()=>{const q=new URLSearchParams(location.search);setAuthor(authorKey(q.get("author")??""));setStatus(q.get("status")??"");};
     follow();window.addEventListener("popstate",follow);
     return ()=>window.removeEventListener("popstate",follow);
   },[]);
@@ -21,15 +21,15 @@ export function PublicationCatalog({initial}:{initial:Publication[]}) {
     if(value)url.searchParams.set(name,value);else url.searchParams.delete(name);
     history.pushState(history.state,"",url);if(name==="author")setAuthor(value);else setStatus(value);
   }
-  const authors=[...new Set(papers.flatMap(p=>p.authors.map(authorKey)))].sort((a,b)=>a.localeCompare(b,t.language));
+  const authors=[...new Set(papers.flatMap(p=>p.authors.map(authorKey)))].sort((a,b)=>authorLabel(a,en).localeCompare(authorLabel(b,en),t.language));
   const visible=papers.filter(p=>(!author || p.authors.some(a=>authorIs(a,author))) && (!status || p.status===status));
   const years=[...new Set(visible.map(p=>p.year))];
   const filtered=Boolean(author||status);
   return <>
     <div className={styles.filters}>
       <label>{en?"Author":"저자"}<select value={author} onChange={e=>change("author",e.target.value)}>
-        <option value="">{en?"All authors":"전체 저자"}</option>{author && !authors.includes(author) && <option>{author}</option>}
-        {authors.map(a=><option key={a}>{a}</option>)}
+        <option value="">{en?"All authors":"전체 저자"}</option>{author && !authors.includes(author) && <option value={author}>{authorLabel(author,en)}</option>}
+        {authors.map(a=><option key={a} value={a}>{authorLabel(a,en)}</option>)}
       </select></label>
       <label>{en?"Publication status":"논문 상태"}<select value={status} onChange={e=>change("status",e.target.value)}>
         <option value="">{en?"All statuses":"전체 상태"}</option>{Object.entries(publicationStatuses).map(([key,label])=><option key={key} value={key}>{label[en?1:0]}</option>)}

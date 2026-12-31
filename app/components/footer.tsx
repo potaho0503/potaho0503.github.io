@@ -38,7 +38,6 @@ export function Footer() {
           {!isContactPage && <nav aria-label={t("하단 메뉴")}>
             <Link href="/contact">{t("오시는 길")}</Link>
             <Link href="/research/resources">{t("연구 자료")}</Link>
-            <Link href="/admin/publications">{t.language==="en"?"Publication admin":"논문 관리"}</Link>
           </nav>}
           <SiteZoom english={t.language==="en"}/>
           <a className={styles.top} href="#site-top" aria-label={t("맨 위로")}>

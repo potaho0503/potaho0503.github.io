@@ -14,4 +14,4 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default async function EquipmentPage(){
   const t = await getTranslator();
-const site=await getPublicSiteContent();return <main><PageHeading tag={t("Equipment")} title={t("연구장비")} image="/images/activities/gs9000-deck-pass.webp" position="center 63%" description={t("비파괴검사 장비, 로봇, 드론 및 실험·현장 지원 장비를 소개합니다.")}/><div className="container-lab catalog-content"><Suspense><StaticCatalog equipment={site.equipment}/></Suspense></div></main>}
+const site=await getPublicSiteContent();return <main><PageHeading tag={t("Equipment")} title={t("연구장비")} image="/images/activities/gs9000-deck-pass.webp" position="center 63%" description={t("비파괴검사 장비, 로봇, 드론 및 실험·현장 지원 장비를 소개합니다.")}/><div className="container-lab catalog-content"><Suspense fallback={<EquipmentCatalog equipment={site.equipment}/>}><StaticCatalog equipment={site.equipment}/></Suspense></div></main>}
