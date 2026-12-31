@@ -14,6 +14,13 @@ type DirectoryProps = {
   t: Awaited<ReturnType<typeof getTranslator>>;
 };
 
+function monthLabel(date: string, english: boolean) {
+  const [year, month] = date.split("-").map(Number);
+  return english
+    ? new Date(Date.UTC(year, month - 1)).toLocaleDateString("en-US", {year:"numeric", month:"long", timeZone:"UTC"})
+    : `${year}년 ${month}월`;
+}
+
 export function MemberDirectory({members, label, t, grouped = false}: DirectoryProps) {
   const english = t.language === "en";
   const Name = grouped ? "h3" : "h2";
@@ -37,9 +44,13 @@ export function MemberDirectory({members, label, t, grouped = false}: DirectoryP
             {secondName && <span lang={english ? "ko" : "en"}>{secondName}</span>}
           </Name>
           {(role || year) && <p className={styles.role}>{[role, year].filter(Boolean).join(" · ")}</p>}
+          {member.startDate && <p className={styles.role}>{english ? `Starts ${monthLabel(member.startDate, true)}` : `${monthLabel(member.startDate, false)} 시작`}</p>}
           {member.department && <p>{t(member.department)}</p>}
-          {(member.alumni || member.employer) && <p>{t("현재 소속")}{member.employer ? " · " + t(member.employer) : ""}</p>}
-          {member.graduationYear && <p>{english ? "Class of " + member.graduationYear : member.graduationYear + "년 졸업"}</p>}
+          {member.bachelorDate && <p>{english ? `B.S., ${monthLabel(member.bachelorDate, true)}` : `${monthLabel(member.bachelorDate, false)} 학부 졸업`}</p>}
+          {member.employer && <p>{t("현재 소속")} · {t(member.employer)}</p>}
+          {member.graduationYear && <p>{english
+            ? `Class of ${member.graduationMonth ? monthLabel(`${member.graduationYear}-${member.graduationMonth}`, true) : member.graduationYear}`
+            : `${member.graduationYear}년${member.graduationMonth ? ` ${member.graduationMonth}월` : ""} 졸업`}</p>}
           {member.education && <p className={styles.multiline}>{member.education}</p>}
           {member.topic && <p>{t(member.topic)}</p>}
           {member.bio && <p className={styles.multiline}>{t(member.bio)}</p>}
